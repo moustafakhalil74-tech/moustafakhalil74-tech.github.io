@@ -1,16 +1,363 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moustafa Khalel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moustafa Khalil | Apps &amp; Video</title>
+<meta name="description" content="Moustafa Khalil: mobile apps, motion graphics, AI visuals and video editing, from Egypt.">
+<meta property="og:title" content="Moustafa Khalil | Apps &amp; Video">
+<meta property="og:description" content="Mobile apps, motion graphics, AI visuals and video editing.">
+<meta name="theme-color" content="#0E1530">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0f;color:#f2f2f2;font-family:system-ui,sans-serif;text-align:center}
-h1{font-size:clamp(2rem,6vw,4rem);margin:0 0 .5rem}
-p{opacity:.6}
+:root{
+  --ink:#0E1530; --night:#18234A; --deep:#0A0F24;
+  --paper:#F3F5FB; --mist:#A9B3D1; --gold:#E9B949; --sky:#7FB2FF;
+  --display:"Unbounded",sans-serif; --kufi:"Reem Kufi",sans-serif; --body:"Readex Pro",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-weight:300;line-height:1.75;font-size:1.0625rem;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.wrap{width:min(1180px,100% - 3rem);margin-inline:auto}
+
+/* nav */
+nav{position:fixed;inset-block-start:0;inset-inline:0;z-index:20;padding:1.1rem 0;transition:background .3s}
+nav.solid{background:rgba(14,21,48,.82);backdrop-filter:blur(12px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.mark{font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--gold)}
+nav ul{display:flex;gap:2rem;list-style:none}
+nav ul a{text-decoration:none;color:var(--mist);font-size:.95rem;transition:color .2s}
+nav ul a:hover{color:var(--paper)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:7rem 0 4rem;isolation:isolate}
+.pattern{position:absolute;inset:0;z-index:-1;opacity:.55;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 35% 45%,#000 20%,transparent 75%);
+          mask-image:radial-gradient(ellipse 70% 60% at 35% 45%,#000 20%,transparent 75%)}
+.pattern svg{width:100%;height:100%}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
+.name{font-family:var(--display);font-weight:800;font-size:clamp(3rem,9.2vw,8rem);line-height:.95;letter-spacing:-.02em}
+.name span{display:block;clip-path:inset(0 100% 0 0);animation:wipe 1.1s cubic-bezier(.7,0,.2,1) forwards}
+.name span:nth-child(2){animation-delay:.2s}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+.ar{text-align:left;font-family:var(--kufi);font-weight:700;font-size:clamp(1.4rem,2.6vw,2rem);color:var(--gold);margin-top:1rem;opacity:0;animation:fade .8s .7s forwards}
+.role{margin-top:1.75rem;font-size:clamp(1.15rem,2vw,1.4rem);max-width:34ch;color:var(--mist);opacity:0;animation:fade .8s .9s forwards}
+.role strong{color:var(--paper);font-weight:600}
+.cta{display:flex;gap:1rem;margin-top:2.25rem;flex-wrap:wrap;opacity:0;animation:fade .8s 1.1s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;transition:transform .2s,background .2s}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(169,179,209,.35);color:var(--paper)}
+.btn-line:hover{border-color:var(--paper)}
+
+/* phone */
+.stage{perspective:1200px;display:grid;place-items:center;opacity:0;animation:rise 1.2s .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.phone{--rx:0deg;--ry:0deg;width:min(300px,70vw);aspect-ratio:9/19.5;border-radius:46px;padding:11px;
+  background:linear-gradient(145deg,#2a3561,#0b1026);box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset,0 0 120px -30px rgba(233,185,73,.35);
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .4s ease-out;position:relative}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--deep);position:relative}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.notch{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:90px;height:26px;background:#000;border-radius:20px;z-index:3}
+.splash{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 35%,#24326a,var(--deep) 70%)}
+.splash .logo{font-family:var(--display);font-weight:800;font-size:3.6rem;color:var(--gold);line-height:1}
+.steps{height:2.2rem;overflow:hidden;margin-top:1.2rem;font-family:var(--display);font-weight:500;font-size:1.1rem}
+.steps ul{list-style:none;animation:cycle 8s infinite}
+.steps li{height:2.2rem}
+@keyframes cycle{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-2.2rem)}50%,70%{transform:translateY(-4.4rem)}75%,95%{transform:translateY(-6.6rem)}100%{transform:translateY(-8.8rem)}}
+.sound{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(14,21,48,.75);backdrop-filter:blur(6px);color:var(--paper);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:.45rem 1rem;font:inherit;font-size:.85rem;cursor:pointer}
+.phone-cap{margin-top:1.4rem;color:var(--mist);font-size:.9rem;text-align:center}
+
+/* sections */
+section{padding:7rem 0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:1rem}
+.lead{color:var(--mist);max-width:52ch;font-size:1.15rem}
+
+/* work */
+.projects{display:grid;gap:2rem}
+.project{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;background:var(--night);min-height:420px}
+.project:nth-child(even) .visual{order:2}
+.visual{position:relative;display:grid;place-items:center;overflow:hidden}
+.v-multazim{background:linear-gradient(160deg,#123f3a,#0b2622)}
+.v-rafeeq{background:linear-gradient(160deg,#3a2a6b,#1d1640)}
+.mini{width:170px;aspect-ratio:9/19.5;border-radius:28px;background:#0a0f24;border:7px solid #1b2347;box-shadow:0 30px 60px -15px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:8px;padding:30px 10px 10px;transform:rotate(-6deg)}
+.project:nth-child(even) .mini{transform:rotate(6deg)}
+.mini i{display:block;border-radius:10px;background:rgba(255,255,255,.08)}
+.mini .big{flex:1.6;background:linear-gradient(180deg,rgba(233,185,73,.55),rgba(233,185,73,.12))}
+.v-rafeeq .mini .big{background:linear-gradient(180deg,rgba(127,178,255,.6),rgba(127,178,255,.12))}
+.mini .row{display:flex;gap:8px;flex:1}.mini .row i{flex:1}
+.mini .bar{height:14px}
+.info{padding:3rem;display:flex;flex-direction:column;justify-content:center}
+.status{align-self:flex-start;font-size:.85rem;color:var(--gold);border:1px solid rgba(233,185,73,.4);border-radius:999px;padding:.2rem .9rem;margin-bottom:1.25rem}
+.info h3{font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1.1;margin-bottom:.4rem;letter-spacing:-.02em}
+.info .en{text-align:left;color:var(--gold);font-family:var(--kufi);font-size:1.2rem;margin-bottom:1rem}
+.info p{color:var(--mist);max-width:42ch}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;list-style:none}
+.tags li{font-size:.85rem;padding:.25rem .8rem;border-radius:8px;background:rgba(255,255,255,.06)}
+
+/* tabs + video grid */
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.5rem}
+.tabs button{font:inherit;font-size:.95rem;font-weight:400;color:var(--mist);background:transparent;border:1px solid rgba(169,179,209,.25);border-radius:999px;padding:.55rem 1.2rem;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.tabs button:hover{color:var(--paper);border-color:var(--mist)}
+.tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:600}
+.projects{margin-top:2.5rem}
+.reel{margin-top:2.5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+.tile{position:relative;border-radius:20px;overflow:hidden;background:var(--night);aspect-ratio:9/12;display:block;text-decoration:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.tile.wide{aspect-ratio:16/10}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.tile:hover img{transform:scale(1.04)}
+.tile .cap{position:absolute;inset:auto 0 0 0;padding:2.5rem 1.1rem 1rem;background:linear-gradient(transparent,rgba(10,15,36,.92))}
+.tile .cap b{display:block;font-weight:600}
+.tile .cap span{color:var(--mist);font-size:.85rem}
+.tile .play{position:absolute;top:1rem;right:1rem;width:42px;height:42px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.tile .play::after{content:"";border-left:13px solid var(--ink);border-block:8px solid transparent;margin-left:3px}
+.tile.link-only{display:flex;align-items:flex-end;background:linear-gradient(160deg,#24326a,#0a0f24)}
+.empty{grid-column:1/-1;border:1px dashed rgba(169,179,209,.3);border-radius:20px;padding:3rem;text-align:center;color:var(--mist)}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(5,8,20,.92);display:grid;place-items:center;padding:1.5rem}
+.lb-frame{width:min(1000px,100%);aspect-ratio:16/9}
+.lb-frame.tall{width:min(420px,100%);aspect-ratio:9/16}
+.lb-frame iframe,.lb-frame video{width:100%;height:100%;border:0;border-radius:16px;background:#000}
+.lb-close{position:absolute;top:1rem;right:1.25rem;background:none;border:0;color:var(--paper);font-size:2.4rem;line-height:1;cursor:pointer}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about p+p{margin-top:1rem}
+.about p{color:var(--mist);max-width:48ch}
+.skills{list-style:none;display:grid;gap:0}
+.skills li{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid rgba(169,179,209,.15)}
+.skills b{font-weight:600}
+.skills span{color:var(--mist);font-size:.95rem;text-align:right}
+.about .ar-bio{text-align:left;font-family:var(--kufi);font-size:1.15rem;color:var(--paper);opacity:.85}
+
+/* contact */
+.contact{text-align:center;padding-bottom:5rem}
+.contact h2{font-size:clamp(2.6rem,7vw,5.2rem)}
+.contact .lead{margin-inline:auto}
+.mail{display:inline-block;margin-top:2.5rem;font-family:var(--body);font-weight:400;font-size:clamp(1.1rem,3.4vw,2.2rem);color:var(--gold);text-decoration:none;border-bottom:2px solid rgba(233,185,73,.35);padding-bottom:.3rem;transition:border-color .2s}
+.mail:hover{border-color:var(--gold)}
+.links{display:flex;justify-content:center;gap:1.5rem;margin-top:2rem}
+.links a{color:var(--mist);text-decoration:none}.links a:hover{color:var(--paper)}
+footer{padding:2rem 0;border-top:1px solid rgba(169,179,209,.12);color:var(--mist);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+@media (max-width:880px){
+  nav ul{gap:1.1rem}
+  .hero-grid,.about-grid,.project{grid-template-columns:1fr}
+  .hero{padding-top:6.5rem}
+  .stage{margin-top:1rem}
+  .project:nth-child(even) .visual{order:0}
+  .visual{min-height:300px}
+  .info{padding:2rem 1.5rem}
+  section{padding:5rem 0}
+}
+@media (max-width:520px){nav ul li:first-child{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
+  .steps ul{animation:none}
+}
 </style>
 </head>
 <body>
-<div><h1>Moustafa Khalel</h1><p>Portfolio — coming soon</p></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="mark" href="#top" aria-label="Moustafa Khalil, home">MK</a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="pattern" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg"><defs>
+      <pattern id="star" width="96" height="96" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#E9B949" stroke-width="1" stroke-opacity=".35">
+          <rect x="24" y="24" width="48" height="48"/>
+          <rect x="24" y="24" width="48" height="48" transform="rotate(45 48 48)"/>
+          <circle cx="48" cy="48" r="10"/>
+          <path d="M0 48H14M82 48H96M48 0V14M48 82V96"/>
+        </g>
+      </pattern></defs>
+      <rect width="100%" height="100%" fill="url(#star)"/>
+    </svg>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="name"><span>Moustafa</span><span>Khalil</span></h1>
+      <div class="ar" lang="ar" dir="rtl">مصطفى خليل</div>
+      <p class="role">I build <strong>mobile apps</strong> and make <strong>videos people stop scrolling for</strong>: motion graphics, AI visuals, editing and stories.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#work">See my work</a>
+        <a class="btn btn-line" href="#contact">Start a project</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="phone" id="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="splash" id="splash" aria-hidden="true">
+            <div>
+              <div class="logo">MK</div>
+              <div class="steps"><ul><li>Apps</li><li>Motion</li><li>AI visuals</li><li>Stories</li><li>Apps</li></ul></div>
+            </div>
+          </div>
+          <video id="intro" src="intro.mp4" poster="" muted loop playsinline preload="metadata" hidden aria-label="Intro video about Moustafa Khalil"></video>
+          <button class="sound" id="sound" hidden>Turn sound on</button>
+        </div>
+      </div>
+      <p class="phone-cap" id="cap">Intro video</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="work">
+  <div class="wrap">
+    <h2>Work</h2>
+    <p class="lead">Apps I've built and videos I've made.</p>
+    <div class="tabs" role="tablist" aria-label="Work categories">
+      <button role="tab" aria-selected="true" data-cat="apps">Apps</button>
+      <button role="tab" aria-selected="false" data-cat="motion">Motion graphics</button>
+      <button role="tab" aria-selected="false" data-cat="ai">AI creator</button>
+      <button role="tab" aria-selected="false" data-cat="editing">Video editing</button>
+      <button role="tab" aria-selected="false" data-cat="stories">Stories</button>
+    </div>
+    <div class="projects" data-panel="apps">
+      <article class="project">
+        <div class="visual v-multazim" aria-hidden="true">
+          <div class="mini"><i class="big"></i><i class="bar"></i><div class="row"><i></i><i></i></div></div>
+        </div>
+        <div class="info">
+          <span class="status">In development</span>
+          <h3>Multazim</h3>
+          <div class="en" lang="ar" dir="rtl">ملتزم</div>
+          <p>An Islamic video app with short reels and full series from scholars, prayer-time reminders, and a web dashboard for uploading and managing content.</p>
+          <ul class="tags"><li>Flutter</li><li>Firebase</li><li>iOS</li><li>Android</li><li>Admin dashboard</li></ul>
+        </div>
+      </article>
+      <article class="project">
+        <div class="visual v-rafeeq" aria-hidden="true">
+          <div class="mini"><i class="bar"></i><i class="big"></i><div class="row"><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="info">
+          <span class="status">In development</span>
+          <h3>Rafeeq</h3>
+          <div class="en" lang="ar" dir="rtl">رفيق</div>
+          <p>An Arabic-first mobile app built with Flutter and Firebase, for iOS and Android.</p>
+          <ul class="tags"><li>Flutter</li><li>Firebase</li><li>iOS</li><li>Android</li></ul>
+        </div>
+      </article>
+    </div>
+    <div class="reel" id="reel" hidden></div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" hidden><button class="lb-close" id="lbClose" aria-label="Close video">×</button><div class="lb-frame" id="lbFrame"></div></div>
+
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2>About</h2>
+      <p>I'm Moustafa, an app developer and video creator from Egypt. I take an app all the way: the idea, the design, the code, the backend, and publishing it to the App Store and Google Play.</p>
+      <p>I also make video: motion graphics, AI visuals, editing and short stories that people actually finish watching.</p>
+      <p class="ar-bio" lang="ar" dir="rtl">مطوّر تطبيقات وصانع محتوى فيديو من مصر.</p>
+    </div>
+    <ul class="skills" aria-label="Skills">
+      <li><b>Flutter &amp; Dart</b><span>iOS and Android from one codebase</span></li>
+      <li><b>Firebase</b><span>Database, sign-in, notifications</span></li>
+      <li><b>FlutterFlow</b><span>Fast prototypes</span></li>
+      <li><b>Admin dashboards</b><span>Manage app content from the web</span></li>
+      <li><b>Motion graphics</b><span>Adobe Creative Cloud</span></li>
+      <li><b>AI visuals</b><span>AI image and video tools</span></li>
+      <li><b>Video editing</b><span>Adobe, CapCut</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Got an idea?</h2>
+    <p class="lead">An app, a motion piece or a video. Send me a short description and I'll reply with a plan and a rough timeline.</p>
+    <a class="mail" href="mailto:moustafakhalil74@gmail.com">moustafakhalil74@gmail.com</a>
+    <div class="links">
+      <a href="https://github.com/moustafakhalil74-tech" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr">2026</span> Moustafa Khalil</span>
+  <span>moustafakhalel.com</span>
+</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+
+// intro video: shows when intro.mp4 exists in the repo, otherwise the animated splash stays
+const v=document.getElementById('intro'),splash=document.getElementById('splash'),snd=document.getElementById('sound'),cap=document.getElementById('cap');
+cap.hidden=true;
+v.addEventListener('loadeddata',()=>{v.hidden=false;splash.hidden=true;snd.hidden=false;cap.hidden=false;v.play().catch(()=>{})});
+snd.addEventListener('click',()=>{v.muted=!v.muted;snd.textContent=v.muted?'Turn sound on':'Mute';if(!v.muted){v.currentTime=0;v.play()}});
+
+// ---- Work: add your videos here ----
+// cat: motion | ai | editing | stories
+// url: a YouTube link, a direct .mp4 file in this repo (e.g. "work/reel1.mp4"), or any link (Instagram, TikTok, Behance, Drive)
+// tall: true for vertical (reels / shorts)
+const WORKS = [
+  // { cat:"motion", title:"Logo reveal", note:"After Effects", url:"https://www.youtube.com/watch?v=XXXXXXXXXXX" },
+];
+const reel=document.getElementById('reel'),apps=document.querySelector('[data-panel="apps"]'),tabs=[...document.querySelectorAll('.tabs button')];
+const ytId=u=>{const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
+function tile(w){
+  const id=ytId(w.url),isMp4=/\.mp4($|\?)/i.test(w.url);
+  const el=document.createElement(id||isMp4?'button':'a');
+  el.className='tile'+(w.tall?'':' wide')+(id?'':' link-only');
+  if(!id&&!isMp4){el.href=w.url;el.target='_blank';el.rel='noopener'}
+  el.innerHTML=(id?'<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg">':'')+'<span class="play" aria-hidden="true"></span><span class="cap"><b></b><span></span></span>';
+  el.querySelector('b').textContent=w.title||'';el.querySelector('.cap span').textContent=w.note||'';
+  el.setAttribute('aria-label','Play: '+(w.title||'video'));
+  if(id||isMp4)el.addEventListener('click',()=>openLB(w,id));
+  return el;
+}
+function show(cat){
+  tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.cat===cat)));
+  apps.hidden=cat!=='apps';reel.hidden=cat==='apps';
+  if(cat==='apps')return;
+  reel.replaceChildren();
+  const list=WORKS.filter(w=>w.cat===cat);
+  if(!list.length){const e=document.createElement('p');e.className='empty';e.textContent='New pieces are being added here. Check back soon.';reel.append(e);return}
+  list.forEach(w=>reel.append(tile(w)));
+}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));
+const lb=document.getElementById('lightbox'),lbf=document.getElementById('lbFrame');
+function openLB(w,id){
+  lbf.className='lb-frame'+(w.tall?' tall':'');
+  lbf.innerHTML=id?'<iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0"></iframe>':'<video controls autoplay playsinline></video>';
+  if(!id)lbf.querySelector('video').src=w.url;
+  lb.hidden=false;document.getElementById('lbClose').focus();
+}
+function closeLB(){lb.hidden=true;lbf.replaceChildren()}
+document.getElementById('lbClose').addEventListener('click',closeLB);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLB()});
+
+// phone follows the pointer
+const phone=document.getElementById('phone');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer:fine)').matches){
+  addEventListener('pointermove',e=>{
+    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    phone.style.setProperty('--ry',(x*18)+'deg');phone.style.setProperty('--rx',(-y*14)+'deg');
+  },{passive:true});
+}
+</script>
 </body>
 </html>
