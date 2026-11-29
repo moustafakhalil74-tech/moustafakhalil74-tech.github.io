@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://moustafakhalel.com/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Moustafa Khalil","alternateName":"مصطفى خليل","jobTitle":"Video Editor & AI Creator","url":"https://moustafakhalel.com/","email":"mailto:work@moustafakhalel.com","address":{"@type":"PostalAddress","addressCountry":"EG"},"sameAs":["https://www.instagram.com/be.qalbak/","https://www.instagram.com/mooustafa74/","https://www.tiktok.com/@mouustafa7","https://www.fiverr.com/users/moustafa744/portfolio"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Moustafa Khalil","alternateName":"مصطفى خليل","jobTitle":"Video Editor & AI Creator","url":"https://moustafakhalel.com/","email":"mailto:work@moustafakhalel.com","address":{"@type":"PostalAddress","addressCountry":"EG"},"sameAs":["https://www.instagram.com/be.qalbak/","https://www.instagram.com/mooustafa74/","https://www.fiverr.com/users/moustafa744/portfolio"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@700;900&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
@@ -168,12 +168,12 @@ section{padding:7rem 0}
 .grid{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem}
 .tile{position:relative;border-radius:20px;overflow:hidden;background:var(--ink);aspect-ratio:9/16;border:0;padding:0;cursor:pointer;font:inherit;color:var(--cream);text-align:left}
 .tile.wide{aspect-ratio:16/10}
-.featured{margin-top:2rem}
+.featured{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
 .featured .tile{display:block;width:100%;aspect-ratio:16/9}
 .featured .tile .cap{padding:4rem 1.6rem 1.5rem}
-.featured .tile .cap b{font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:900;font-size:clamp(1.4rem,3.2vw,2.4rem);letter-spacing:-.02em}
+.featured .tile .cap b{font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:900;font-size:clamp(1.3rem,2.2vw,2rem);letter-spacing:-.02em}
 .featured .tile .cap span{font-size:1rem}
-.featured .tile .play{top:50%;right:auto;left:50%;width:76px;height:76px;transform:translate(-50%,-50%)}
+.featured .tile .play{top:50%;right:auto;left:50%;width:66px;height:66px;transform:translate(-50%,-50%)}
 .featured .tile .play::after{border-left-width:20px;border-block-width:12px;margin-left:5px}
 .tile .cap[dir=rtl]{text-align:right;font-family:var(--kufi)}
 .featured .tile .cap[dir=rtl] b{font-family:var(--kufi);font-variation-settings:normal;letter-spacing:0}
@@ -223,6 +223,7 @@ footer{background:var(--ink);color:var(--cream);padding:1.6rem 0;font-size:.9rem
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 @media (max-width:900px){
+  .featured{grid-template-columns:1fr}
   nav ul li.opt{display:none}
   .tcode{display:none}
   .hero{padding-top:6.2rem}
@@ -246,7 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   .featured .tile .cap{padding:2.2rem 1rem .9rem}
   .featured .tile .cap b{font-size:1.3rem}
   .featured .tile .cap span{font-size:.8rem}
-  .links span{display:none}
+  .links span{font-size:.85rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -369,10 +370,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <div class="wrap">
     <h2 class="xl h2">Find me</h2>
     <ul class="links">
-      <li><a href="https://www.instagram.com/be.qalbak/" target="_blank" rel="noopener"><b>@be.qalbak</b><span>Instagram · AI stories</span></a></li>
-      <li><a href="https://www.instagram.com/mooustafa74/" target="_blank" rel="noopener"><b>@mooustafa74</b><span>Instagram · Reels editing</span></a></li>
-      <li><a href="https://www.facebook.com/share/1H7j3ibTWA/" target="_blank" rel="noopener"><b>Facebook</b><span>750K+ followers</span></a></li>
-      <li><a href="https://www.tiktok.com/@mouustafa7" target="_blank" rel="noopener"><b>@mouustafa7</b><span>TikTok · 600K+ followers</span></a></li>
+      <li><a href="https://www.instagram.com/be.qalbak/" target="_blank" rel="noopener"><b>@be.qalbak</b><span>AI stories</span></a></li>
+      <li><a href="https://www.instagram.com/mooustafa74/" target="_blank" rel="noopener"><b>@mooustafa74</b><span>Video editor</span></a></li>
+      <li><a href="https://www.facebook.com/share/1H7j3ibTWA/" target="_blank" rel="noopener"><b>Facebook</b><span>AI stories</span></a></li>
       <li><a href="https://www.fiverr.com/users/moustafa744/portfolio" target="_blank" rel="noopener"><b>Fiverr</b><span>Portfolio and orders</span></a></li>
     </ul>
   </div>
@@ -489,13 +489,21 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!hirePop.hidden)closeHire()}
 // cat: reels | ai | youtube
 // url: a YouTube link, or an .mp4 file in this repo (e.g. "work/reel1.mp4")
 // tall: true for vertical videos (reels, shorts)
-// Showreel shown above the tabs. Arabic visitors get the Arabic cut, everyone else the English one.
-const FEATURED = {
-  title:{en:"Showreel",ar:"الشوريل"},
-  note:{en:"Editing, AI and motion graphics in 100 seconds",ar:"مونتاج وذكاء اصطناعي وموشن جرافيك في ١٠٠ ثانية"},
-  url:{en:"work/showreel-en.mp4",ar:"work/showreel-ar.mp4"},
-  poster:{en:"work/showreel-en.jpg",ar:"work/showreel-ar.jpg"}
-};
+// Featured videos shown above the tabs, in this order. Arabic visitors get the Arabic cut, everyone else the English one.
+const FEATURED = [
+  {
+    title:{en:"12 editing styles",ar:"١٢ ستايل مونتاج"},
+    note:{en:"One editor, twelve looks, in 80 seconds",ar:"مونتير واحد و١٢ ستايل في ٨٠ ثانية"},
+    url:{en:"work/promo-en.mp4",ar:"work/promo-ar.mp4"},
+    poster:{en:"work/promo-en.jpg",ar:"work/promo-ar.jpg"}
+  },
+  {
+    title:{en:"Showreel",ar:"الشوريل"},
+    note:{en:"Editing, AI and motion graphics in 100 seconds",ar:"مونتاج وذكاء اصطناعي وموشن جرافيك في ١٠٠ ثانية"},
+    url:{en:"work/showreel-en.mp4",ar:"work/showreel-ar.mp4"},
+    poster:{en:"work/showreel-en.jpg",ar:"work/showreel-ar.jpg"}
+  }
+];
 const WORKS = [
   // { cat:"reels", title:"Reel title", note:"Client or page", url:"https://www.youtube.com/shorts/XXXXXXXXXXX", tall:true },
 ];
@@ -535,7 +543,7 @@ function show(cat){
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));
 const featured=document.getElementById('featured');
-function renderWork(){featured.replaceChildren(tile(FEATURED));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
+function renderWork(){featured.replaceChildren(...FEATURED.map(tile));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
 renderWork();
 const lb=document.getElementById('lightbox'),lbf=document.getElementById('lbFrame');
 function openLB(w,id){
