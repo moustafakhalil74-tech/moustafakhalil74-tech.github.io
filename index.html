@@ -71,6 +71,9 @@ nav.solid.on-dark{background:rgba(11,11,16,.8)}
 .sound .eq{display:flex;gap:2px;align-items:end;height:13px}
 .sound .eq span{width:3px;height:4px;border-radius:2px;background:var(--ink)}
 .sound.on .eq span{animation:eq .7s ease-in-out infinite alternate}
+.sound.ask{animation:ask 1.6s ease-in-out infinite}
+@keyframes ask{0%,100%{box-shadow:0 0 0 0 rgba(255,212,0,.7)}50%{box-shadow:0 0 0 10px rgba(255,212,0,0)}}
+@media (prefers-reduced-motion: reduce){.sound.ask{animation:none}}
 .sound.on .eq span:nth-child(2){animation-delay:.2s}.sound.on .eq span:nth-child(3){animation-delay:.4s}
 @keyframes eq{to{height:13px}}
 .pitch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem 3rem;margin-top:2.4rem}
@@ -216,7 +219,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       <div class="scrub" aria-hidden="true"><i id="scrub"></i></div>
       <div class="bar">
         <div class="meta"><span><b>●</b> <span id="vtc">00:00:00</span></span><span>INTRO_AR.mp4</span><span>1920×1080 · 30fps</span></div>
-        <button class="sound" id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span><span id="soundTxt">Watch with sound</span></button>
+        <button class="sound" id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span><span id="soundTxt">Tap for sound</span></button>
       </div>
     </div>
 
@@ -349,11 +352,37 @@ addEventListener('scroll',()=>{onScroll();zoom()},{passive:true});onScroll();zoo
 // intro video
 const v=document.getElementById('reel'),snd=document.getElementById('sound'),sndTxt=document.getElementById('soundTxt'),vtc=document.getElementById('vtc'),scrub=document.getElementById('scrub');
 v.addEventListener('timeupdate',()=>{const t=v.currentTime;vtc.textContent=pad(t/60)+':'+pad(t%60)+':'+pad((t%1)*30);if(v.duration)scrub.style.width=(t/v.duration*100)+'%'});
-snd.addEventListener('click',()=>{
-  const on=v.muted;v.muted=!on;
-  if(on){v.currentTime=0;v.play()}
-  snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',String(on));sndTxt.textContent=on?'Mute':'Watch with sound';
-});
+let userMuted=false;
+function soundUI(on){snd.classList.toggle('on',on);snd.classList.toggle('ask',!on&&!userMuted);snd.setAttribute('aria-pressed',String(on));sndTxt.textContent=on?'Mute':'Tap for sound'}
+function setSound(on,restart){
+  v.muted=!on;
+  if(on&&restart)v.currentTime=0;
+  if(on)v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});soundUI(false)});
+  soundUI(on);
+}
+snd.addEventListener('click',e=>{e.stopPropagation();const on=v.muted;userMuted=!on;setSound(on,on)});
+// try to start with sound; browsers may block it until the visitor interacts
+function startWithSound(){
+  if(still)return;
+  v.muted=false;
+  v.play().then(()=>soundUI(true)).catch(()=>{
+    v.muted=true;v.play().catch(()=>{});soundUI(false);
+    const evs=['pointerup','keydown','touchend','click'];
+    const off=()=>evs.forEach(t=>removeEventListener(t,wake,true));
+    const wake=e=>{
+      if(userMuted){off();return}
+      if(e.target.closest&&e.target.closest('#sound'))return;
+      if(!v.muted){off();return}
+      const r=mon.getBoundingClientRect(),seen=r.bottom>0&&r.top<innerHeight;
+      v.muted=false;
+      v.play().then(()=>{if(seen)v.currentTime=0;soundUI(true);off()}).catch(()=>{v.muted=true;v.play().catch(()=>{})});
+    };
+    evs.forEach(t=>addEventListener(t,wake,true));
+  });
+}
+startWithSound();
+// pause when the monitor scrolls out of view, resume when it comes back
+if('IntersectionObserver' in window&&!still){new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){v.play().catch(()=>{})}else{v.pause()}})},{threshold:.15}).observe(mon)}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
 const noReel=()=>{document.getElementById('reelbox').hidden=true};
 v.addEventListener('error',noReel);if(v.error)noReel();
@@ -400,7 +429,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));
 show('reels');
 const lb=document.getElementById('lightbox'),lbf=document.getElementById('lbFrame');
 function openLB(w,id){
-  if(!v.muted)snd.click();
+  if(!v.muted){userMuted=true;setSound(false)}
   lbf.className='lb-frame'+(w.tall?' tall':'');
   lbf.innerHTML=id?'<iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0"></iframe>':'<video controls autoplay playsinline></video>';
   if(!id)lbf.querySelector('video').src=w.url;
