@@ -104,6 +104,19 @@ nav.solid.on-dark{background:rgba(11,11,16,.8)}
 .btn-ink{background:var(--ink);color:var(--cream)}
 .btn-line{border:2px solid currentColor}
 .btn-sun{background:var(--sun);color:var(--ink)}
+.hire-pop{position:fixed;inset:0;z-index:200;background:rgba(11,11,16,.72);display:grid;place-items:center;padding:1rem;backdrop-filter:blur(4px)}
+.hire-pop[hidden]{display:none}
+.hire-card{position:relative;width:min(440px,100%);background:var(--cream);color:var(--ink);border-radius:26px;padding:2.2rem 1.6rem 1.6rem;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.hire-card h3{font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:900;font-size:1.9rem;letter-spacing:-.025em;line-height:1}
+.hire-card p{margin:.5rem 0 1.4rem;opacity:.75}
+.hire-x{position:absolute;top:.8rem;right:1rem;background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:var(--ink)}
+.hire-opt{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.05rem 1.3rem;border-radius:16px;text-decoration:none;margin-top:.6rem;transition:transform .15s}
+.hire-opt:hover{transform:translateY(-2px)}
+.hire-opt b{font-family:var(--display);font-variation-settings:"wdth" 110;font-weight:850;font-size:1.25rem}
+.hire-opt span{font-size:.9rem;opacity:.85}
+.opt-mail{background:var(--sun);color:var(--ink)}
+.opt-ig{background:var(--cobalt);color:var(--cream)}
+.opt-fv{background:var(--ink);color:var(--cream)}
 
 /* ---- marquee ---- */
 .marquee{background:var(--ink);color:var(--sun);overflow:hidden;padding:1.3rem 0;white-space:nowrap}
@@ -249,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
     <li class="opt"><a href="#work">Work</a></li>
     <li class="opt"><a href="#services">Services</a></li>
     <li class="opt"><a href="#about">About</a></li>
-    <li><a class="hire" href="#contact">Hire me</a></li>
+    <li><a class="hire open-hire" href="#contact">Hire me</a></li>
   </ul>
 </div></nav>
 
@@ -277,7 +290,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
     <div class="pitch">
       <p>I edit reels, short videos and YouTube videos, and I mix AI with editing to make content people stop scrolling for.</p>
       <div class="btns">
-        <a class="btn btn-ink" href="https://www.fiverr.com/users/moustafa744/portfolio" target="_blank" rel="noopener">Hire me on Fiverr</a>
+        <a class="btn btn-ink open-hire" href="#contact">Hire me</a>
         <a class="btn btn-line" href="#work">See my work</a>
       </div>
     </div>
@@ -298,11 +311,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       <button role="tab" aria-selected="true" data-cat="reels">Reels editing</button>
       <button role="tab" aria-selected="false" data-cat="ai">AI stories</button>
       <button role="tab" aria-selected="false" data-cat="youtube">YouTube</button>
-      <button role="tab" aria-selected="false" data-cat="motion">Motion graphics</button>
     </div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
+<div class="hire-pop" id="hirePop" hidden>
+  <div class="hire-card" role="dialog" aria-modal="true" aria-labelledby="hireTitle">
+    <button class="hire-x" id="hireX" type="button" aria-label="Close">×</button>
+    <h3 id="hireTitle">Let's work together</h3>
+    <p>Pick the way that's easiest for you.</p>
+    <a class="hire-opt opt-mail email" href="mailto:work@moustafakhalel.com?subject=Video%20editing%20project"><b>Email</b><span>work@moustafakhalel.com</span></a>
+    <a class="hire-opt opt-ig" href="https://ig.me/m/mooustafa74" target="_blank" rel="noopener"><b>Instagram</b><span>@mooustafa74</span></a>
+    <a class="hire-opt opt-fv" href="https://www.fiverr.com/users/moustafa744/portfolio" target="_blank" rel="noopener"><b>Fiverr</b><span>Order on Fiverr</span></a>
+  </div>
+</div>
 <div class="lightbox" id="lightbox" hidden><button class="lb-close" id="lbClose" aria-label="Close video">×</button><div class="lb-frame" id="lbFrame"></div></div>
 
 <section class="blue" id="numbers" data-tone="dark">
@@ -352,7 +374,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       <li><a href="https://www.facebook.com/share/1H7j3ibTWA/" target="_blank" rel="noopener"><b>Facebook</b><span>750K+ followers</span></a></li>
       <li><a href="https://www.tiktok.com/@mouustafa7" target="_blank" rel="noopener"><b>@mouustafa7</b><span>TikTok · 600K+ followers</span></a></li>
       <li><a href="https://www.fiverr.com/users/moustafa744/portfolio" target="_blank" rel="noopener"><b>Fiverr</b><span>Portfolio and orders</span></a></li>
-      <li><a href="https://files.instinct.com/k6lno3gae6o9-moustafa-khalil-video-editor-and-ai?via=wa" target="_blank" rel="noopener"><b>Portfolio files</b><span>Full project files</span></a></li>
     </ul>
   </div>
 </section>
@@ -380,9 +401,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <div class="wrap">
     <h2 class="xl h2">Your idea.<br><em>My edit.</em></h2>
     <p class="lead">Tell me what the video is for and send any footage or ideas. I'll reply with how I'd edit it and when it'll be ready.</p>
-    <a class="mail" href="mailto:work@moustafakhalel.com">work@moustafakhalel.com</a>
+    <a class="mail email" href="mailto:work@moustafakhalel.com?subject=Video%20editing%20project">work@moustafakhalel.com</a>
     <div class="btns">
-      <a class="btn btn-sun" href="https://www.fiverr.com/users/moustafa744/portfolio" target="_blank" rel="noopener">Order on Fiverr</a>
+      <a class="btn btn-sun email" href="mailto:work@moustafakhalel.com?subject=Video%20editing%20project">Send me an email</a>
+      <a class="btn btn-line" href="https://www.fiverr.com/users/moustafa744/portfolio" target="_blank" rel="noopener">Order on Fiverr</a>
       <a class="btn btn-line" href="https://www.instagram.com/mooustafa74/" target="_blank" rel="noopener">Message on Instagram</a>
     </div>
   </div>
@@ -449,8 +471,22 @@ const noReel=()=>{document.getElementById('reelbox').hidden=true};
 v.addEventListener('error',noReel);if(v.error)noReel();
 v.addEventListener('loadeddata',()=>{document.getElementById('reelbox').hidden=false});
 
+// email buttons: phones open the mail app (mailto); computers open a Gmail compose window addressed to me
+const GMAIL='https://mail.google.com/mail/?view=cm&fs=1&to=work@moustafakhalel.com&su='+encodeURIComponent('Video editing project');
+const isPhone=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+document.querySelectorAll('a.email').forEach(a=>a.addEventListener('click',e=>{if(isPhone)return;e.preventDefault();window.open(GMAIL,'_blank','noopener')}));
+
+// "Hire me" opens a small menu: email, Instagram, Fiverr
+const hirePop=document.getElementById('hirePop');
+const closeHire=()=>{hirePop.hidden=true};
+document.querySelectorAll('.open-hire').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();hirePop.hidden=false;hirePop.querySelector('.hire-opt').focus()}));
+document.getElementById('hireX').addEventListener('click',closeHire);
+hirePop.addEventListener('click',e=>{if(e.target===hirePop)closeHire()});
+hirePop.querySelectorAll('.hire-opt').forEach(a=>a.addEventListener('click',()=>setTimeout(closeHire,50)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!hirePop.hidden)closeHire()});
+
 // ---- Work: add videos here ----
-// cat: reels | ai | youtube | motion
+// cat: reels | ai | youtube
 // url: a YouTube link, or an .mp4 file in this repo (e.g. "work/reel1.mp4")
 // tall: true for vertical videos (reels, shorts)
 // Showreel shown above the tabs. Arabic visitors get the Arabic cut, everyone else the English one.
@@ -466,8 +502,7 @@ const WORKS = [
 const HOME = {
   reels:{name:"@mooustafa74 on Instagram",what:"Reels I've edited",url:"https://www.instagram.com/mooustafa74/"},
   ai:{name:"@be.qalbak on Instagram",what:"AI stories",url:"https://www.instagram.com/be.qalbak/"},
-  youtube:{name:"Fiverr portfolio",what:"Client edits",url:"https://www.fiverr.com/users/moustafa744/portfolio"},
-  motion:{name:"Portfolio files",what:"Motion and edit projects",url:"https://files.instinct.com/k6lno3gae6o9-moustafa-khalil-video-editor-and-ai?via=wa"}
+  youtube:{name:"Fiverr portfolio",what:"Client edits",url:"https://www.fiverr.com/users/moustafa744/portfolio"}
 };
 const grid=document.getElementById('grid'),tabs=[...document.querySelectorAll('.tabs button')];
 const ytId=u=>{const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
