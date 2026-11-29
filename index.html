@@ -356,7 +356,8 @@ snd.addEventListener('click',()=>{
 });
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
 const noReel=()=>{document.getElementById('reelbox').hidden=true};
-v.addEventListener('error',noReel);if(v.error||v.networkState===3)noReel();
+v.addEventListener('error',noReel);if(v.error)noReel();
+v.addEventListener('loadeddata',()=>{document.getElementById('reelbox').hidden=false});
 
 // ---- Work: add videos here ----
 // cat: reels | ai | youtube | motion
