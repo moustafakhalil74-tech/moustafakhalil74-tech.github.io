@@ -171,15 +171,16 @@ section{padding:7rem 0}
 .grid{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem}
 .tile{position:relative;border-radius:20px;overflow:hidden;background:var(--ink);aspect-ratio:9/16;border:0;padding:0;cursor:pointer;font:inherit;color:var(--cream);text-align:left}
 .tile.wide{aspect-ratio:16/10}
+.tile.big{grid-column:1/-1}
 .featured{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
-.featured .tile{display:block;width:100%;aspect-ratio:16/9}
-.featured .tile .cap{padding:4rem 1.6rem 1.5rem}
-.featured .tile .cap b{font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:900;font-size:clamp(1.3rem,2.2vw,2rem);letter-spacing:-.02em}
-.featured .tile .cap span{font-size:1rem}
-.featured .tile .play{top:50%;right:auto;left:50%;width:66px;height:66px;transform:translate(-50%,-50%)}
-.featured .tile .play::after{border-left-width:20px;border-block-width:12px;margin-left:5px}
+.featured .tile,.tile.big{display:block;width:100%;aspect-ratio:16/9}
+.featured .tile .cap,.tile.big .cap{padding:4rem 1.6rem 1.5rem}
+.featured .tile .cap b,.tile.big .cap b{font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:900;font-size:clamp(1.3rem,2.2vw,2rem);letter-spacing:-.02em}
+.featured .tile .cap span,.tile.big .cap span{font-size:1rem}
+.featured .tile .play,.tile.big .play{top:50%;right:auto;left:50%;width:66px;height:66px;transform:translate(-50%,-50%)}
+.featured .tile .play::after,.tile.big .play::after{border-left-width:20px;border-block-width:12px;margin-left:5px}
 .tile .cap[dir=rtl]{text-align:right;font-family:var(--kufi)}
-.featured .tile .cap[dir=rtl] b{font-family:var(--kufi);font-variation-settings:normal;letter-spacing:0}
+.featured .tile .cap[dir=rtl] b,.tile.big .cap[dir=rtl] b{font-family:var(--kufi);font-variation-settings:normal;letter-spacing:0}
 .tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .tile:hover img{transform:scale(1.05)}
 .tile .cap{position:absolute;inset:auto 0 0;padding:2.4rem 1rem 1rem;background:linear-gradient(transparent,rgba(11,11,16,.9))}
@@ -247,11 +248,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   .steps{grid-template-columns:1fr}
   .sound{padding:.45rem .9rem;font-size:.85rem}
   .lang{padding:.4rem .8rem;font-size:.85rem}
-  .featured .tile .play{top:.8rem;right:.8rem;left:auto;width:46px;height:46px;transform:none}
-  .featured .tile .play::after{border-left-width:13px;border-block-width:8px;margin-left:3px}
-  .featured .tile .cap{padding:2.2rem 1rem .9rem}
-  .featured .tile .cap b{font-size:1.3rem}
-  .featured .tile .cap span{font-size:.8rem}
+  .featured .tile .play,.tile.big .play{top:.8rem;right:.8rem;left:auto;width:46px;height:46px;transform:none}
+  .featured .tile .play::after,.tile.big .play::after{border-left-width:13px;border-block-width:8px;margin-left:3px}
+  .featured .tile .cap,.tile.big .cap{padding:2.2rem 1rem .9rem}
+  .featured .tile .cap b,.tile.big .cap b{font-size:1.3rem}
+  .featured .tile .cap span,.tile.big .cap span{font-size:.8rem}
   .links span{font-size:.85rem}
 }
 @media (prefers-reduced-motion:reduce){
@@ -311,12 +312,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 <section class="dark" id="work" data-tone="dark">
   <div class="wrap">
     <h2 class="xl h2">Work</h2>
-    <p class="lead">Start with these two, then pick the kind of video you need.</p>
-    <div class="featured" id="featured"></div>
+    <p class="lead">Pick the kind of video you need.</p>
     <div class="tabs" role="tablist" aria-label="Work categories">
-      <button role="tab" aria-selected="true" data-cat="reels">Reels editing</button>
-      <button role="tab" aria-selected="false" data-cat="ai">AI stories</button>
+      <button role="tab" aria-selected="true" data-cat="reels">Reels</button>
+      <button role="tab" aria-selected="false" data-cat="podcast">Podcast</button>
       <button role="tab" aria-selected="false" data-cat="youtube">YouTube</button>
+      <button role="tab" aria-selected="false" data-cat="ai">AI stories</button>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -487,31 +488,16 @@ document.querySelectorAll('a.email').forEach(a=>a.addEventListener('click',e=>{i
 // "Hire me" opens a small menu: email, Instagram, Fiverr
 const hirePop=document.getElementById('hirePop');
 const closeHire=()=>{hirePop.hidden=true};
-document.querySelectorAll('.open-hire').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();hirePop.hidden=false;hirePop.querySelector('.hire-opt').focus()}));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.open-hire');if(!a)return;e.preventDefault();hirePop.hidden=false;hirePop.querySelector('.hire-opt').focus()});
 document.getElementById('hireX').addEventListener('click',closeHire);
 hirePop.addEventListener('click',e=>{if(e.target===hirePop)closeHire()});
 hirePop.querySelectorAll('.hire-opt').forEach(a=>a.addEventListener('click',()=>setTimeout(closeHire,50)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!hirePop.hidden)closeHire()});
 
 // ---- Work: add videos here ----
-// cat: reels | ai | youtube
+// cat: reels | podcast | youtube | ai.  big:true = full-width 16:9, tall:true = 9:16
 // url: a YouTube link, or an .mp4 file in this repo (e.g. "work/reel1.mp4")
 // tall: true for vertical videos (reels, shorts)
-// Featured videos shown above the tabs, in this order. Arabic visitors get the Arabic cut, everyone else the English one.
-const FEATURED = [
-  {
-    title:{en:"12 editing styles",ar:"١٢ ستايل مونتاج"},
-    note:{en:"One editor, twelve looks, in 80 seconds",ar:"مونتير واحد و١٢ ستايل في ٨٠ ثانية"},
-    url:{en:"work/promo-en.mp4",ar:"work/promo-ar.mp4"},
-    poster:{en:"work/promo-en.jpg",ar:"work/promo-ar.jpg"}
-  },
-  {
-    title:{en:"Showreel",ar:"الشوريل"},
-    note:{en:"Editing, AI and motion graphics in 100 seconds",ar:"مونتاج وذكاء اصطناعي وموشن جرافيك في ١٠٠ ثانية"},
-    url:{en:"work/showreel-en.mp4",ar:"work/showreel-ar.mp4"},
-    poster:{en:"work/showreel-en.jpg",ar:"work/showreel-ar.jpg"}
-  }
-];
 // "How it works" video (English only, shown to everyone)
 const MEET = {
   title:{en:"Working with me",ar:"الشغل معايا"},
@@ -520,10 +506,22 @@ const MEET = {
   poster:"work/working-with-me.jpg"
 };
 const WORKS = [
-  // { cat:"reels", title:"Reel title", note:"Client or page", url:"https://www.youtube.com/shorts/XXXXXXXXXXX", tall:true },
+  {cat:"reels",big:true,
+    title:{en:"12 editing styles",ar:"١٢ ستايل مونتاج"},
+    note:{en:"One editor, twelve looks, in 80 seconds",ar:"مونتير واحد و١٢ ستايل في ٨٠ ثانية"},
+    url:{en:"work/promo-en.mp4",ar:"work/promo-ar.mp4"},poster:{en:"work/promo-en.jpg",ar:"work/promo-ar.jpg"}},
+  {cat:"podcast",tall:true,
+    title:{en:"Podcast clip",ar:"مقطع بودكاست"},
+    note:{en:"Arabic podcast · animated captions",ar:"بودكاست بترجمة متحركة"},
+    url:"work/podcast-1.mp4",poster:"work/podcast-1.jpg"},
+  {cat:"youtube",big:true,
+    title:{en:"Showreel",ar:"الشوريل"},
+    note:{en:"Editing, AI and motion graphics in 100 seconds",ar:"مونتاج وذكاء اصطناعي وموشن جرافيك في ١٠٠ ثانية"},
+    url:{en:"work/showreel-en.mp4",ar:"work/showreel-ar.mp4"},poster:{en:"work/showreel-en.jpg",ar:"work/showreel-ar.jpg"}}
 ];
 const HOME = {
   reels:{name:"@mooustafa74 on Instagram",what:"Reels I've edited",url:"https://www.instagram.com/mooustafa74/"},
+  podcast:{name:"Send me your episode and I'll cut it into clips",what:"Podcast editing",hire:true},
   ai:{name:"@be.qalbak on Instagram",what:"AI stories",url:"https://www.instagram.com/be.qalbak/"},
   youtube:{name:"Fiverr portfolio",what:"Client edits",url:"https://www.fiverr.com/users/moustafa744/portfolio"}
 };
@@ -533,7 +531,7 @@ const ytId=u=>{const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)
 const pick=x=>x&&typeof x==='object'?(x[curLang()]||x.en):x;
 function tile(w){
   const url=pick(w.url),poster=pick(w.poster),title=pick(w.title)||'',id=ytId(url),el=document.createElement('button');
-  el.className='tile'+(w.tall?'':' wide');
+  el.className='tile'+(w.tall?'':' wide')+(w.big?' big':'');
   const img=id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':poster;
   el.innerHTML=(img?'<img loading="lazy" alt="">':'')+'<span class="play" aria-hidden="true"></span><span class="cap"><b></b><span></span></span>';
   if(img)el.querySelector('img').src=img;
@@ -545,8 +543,9 @@ function tile(w){
 }
 function channel(cat){
   const h=HOME[cat],a=document.createElement('a');
-  a.className='channel';a.href=h.url;a.target='_blank';a.rel='noopener';
-  a.innerHTML='<div><b></b><span></span></div><em>Watch there</em>';
+  if(h.hire){a.className='channel open-hire';a.href='#contact'}
+  else{a.className='channel';a.href=h.url;a.target='_blank';a.rel='noopener'}
+  a.innerHTML='<div><b></b><span></span></div><em>'+(h.hire?'Hire me':'Watch there')+'</em>';
   a.querySelector('b').textContent=h.what;a.querySelector('span').textContent=h.name;
   return a;
 }
@@ -557,8 +556,7 @@ function show(cat){
   grid.append(channel(cat));
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));
-const featured=document.getElementById('featured');
-function renderWork(){featured.replaceChildren(...FEATURED.map(tile));document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
+function renderWork(){document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
 renderWork();
 const lb=document.getElementById('lightbox'),lbf=document.getElementById('lbFrame');
 function openLB(w,id){
