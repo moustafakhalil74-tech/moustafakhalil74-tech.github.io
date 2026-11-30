@@ -160,6 +160,9 @@ section{padding:7rem 0}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--cream)}
 .dark .tabs button{color:var(--cream);border-color:rgba(244,239,230,.45)}
 .dark .tabs button[aria-selected="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.process-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:2.6rem;align-items:start;margin-top:3rem}
+.process-grid .steps{grid-template-columns:1fr 1fr;margin-top:0;gap:1.6rem 1.2rem}
+.featured.meet{grid-template-columns:1fr;margin-top:0}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem}
 .steps li{border-top:2px solid var(--ink);padding-top:1.4rem}
 .steps b{display:block;font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(2.6rem,5vw,4rem);line-height:1;color:var(--cobalt);letter-spacing:-.03em}
@@ -223,6 +226,7 @@ footer{background:var(--ink);color:var(--cream);padding:1.6rem 0;font-size:.9rem
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 @media (max-width:900px){
+  .process-grid{grid-template-columns:1fr}
   .featured{grid-template-columns:1fr}
   nav ul li.opt{display:none}
   .tcode{display:none}
@@ -239,6 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   section{padding:5rem 0}
 }
 @media (max-width:520px){
+  .process-grid .steps{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .sound{padding:.45rem .9rem;font-size:.85rem}
   .lang{padding:.4rem .8rem;font-size:.85rem}
@@ -306,7 +311,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 <section class="dark" id="work" data-tone="dark">
   <div class="wrap">
     <h2 class="xl h2">Work</h2>
-    <p class="lead">Start with the showreel, then pick the kind of video you need.</p>
+    <p class="lead">Start with these two, then pick the kind of video you need.</p>
     <div class="featured" id="featured"></div>
     <div class="tabs" role="tablist" aria-label="Work categories">
       <button role="tab" aria-selected="true" data-cat="reels">Reels editing</button>
@@ -357,12 +362,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <div class="wrap">
     <h2 class="xl h2">How it works</h2>
     <p class="lead">No long back-and-forth. You always know what happens next.</p>
+    <div class="process-grid">
+    <div class="featured meet" id="meet"></div>
     <ol class="steps">
       <li><b>01</b><h3>Send the idea</h3><p>Footage, a script or just an idea, and where the video will be posted.</p></li>
       <li><b>02</b><h3>I plan the edit</h3><p>I reply with how I'd edit it, the style, and when it'll be ready.</p></li>
       <li><b>03</b><h3>First cut</h3><p>You watch it and send notes. I change what you want changed.</p></li>
       <li><b>04</b><h3>Final video</h3><p>Delivered in every size you need: Reels, posts and YouTube.</p></li>
     </ol>
+    </div>
   </div>
 </section>
 
@@ -504,6 +512,13 @@ const FEATURED = [
     poster:{en:"work/showreel-en.jpg",ar:"work/showreel-ar.jpg"}
   }
 ];
+// "How it works" video (English only, shown to everyone)
+const MEET = {
+  title:{en:"Working with me",ar:"الشغل معايا"},
+  note:{en:"Who I am and how I work, in under a minute",ar:"مين أنا وبشتغل إزاي (بالإنجليزي)"},
+  url:"work/working-with-me.mp4",
+  poster:"work/working-with-me.jpg"
+};
 const WORKS = [
   // { cat:"reels", title:"Reel title", note:"Client or page", url:"https://www.youtube.com/shorts/XXXXXXXXXXX", tall:true },
 ];
@@ -543,7 +558,7 @@ function show(cat){
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));
 const featured=document.getElementById('featured');
-function renderWork(){featured.replaceChildren(...FEATURED.map(tile));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
+function renderWork(){featured.replaceChildren(...FEATURED.map(tile));document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
 renderWork();
 const lb=document.getElementById('lightbox'),lbf=document.getElementById('lbFrame');
 function openLB(w,id){
