@@ -174,8 +174,17 @@ section{padding:7rem 0}
 .tile.wide{aspect-ratio:16/10}
 .tile.big{grid-column:1/-1}
 .navclients{border:1.5px solid currentColor;border-radius:999px;padding:.45rem .95rem;font-weight:600!important;text-decoration:none!important}
+.clients{scroll-margin-top:80px;margin-top:3.5rem;border-top:1px solid rgba(244,239,230,.18);padding-top:2rem}
+.clients-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--sun);color:var(--ink);border:0;border-radius:22px;padding:1.5rem 1.8rem;cursor:pointer;font:inherit;text-align:left;transition:transform .2s}
+.clients-btn:hover{transform:translateY(-2px)}
+.clients-btn b{display:block;font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:900;font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:-.025em;line-height:1.05}
+.clients-btn small{font-size:1rem;opacity:.75}
+.clients-btn i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);position:relative;transition:transform .3s}
+.clients-btn i::before,.clients-btn i::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2.5px;background:var(--sun);transform:translate(-50%,-50%)}
+.clients-btn i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.clients-btn[aria-expanded="true"] i::after{transform:translate(-50%,-50%) rotate(0)}
 .clientgrid{grid-template-columns:repeat(auto-fill,minmax(240px,300px))}
-.clientgrid .channel{grid-column:auto/span 2;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:100%;background:transparent;color:var(--ink);border:2px dashed rgba(11,11,16,.3)}
+.clientgrid .channel{grid-column:auto/span 2;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:100%;background:transparent;color:var(--cream);border:2px dashed rgba(244,239,230,.35)}
 .tile .tag{position:absolute;z-index:2;top:.9rem;left:.9rem;background:var(--sun);color:var(--ink);font-weight:700;font-size:.78rem;letter-spacing:.03em;padding:.38rem .75rem;border-radius:999px;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
 .tile .tag[dir=rtl]{font-family:var(--kufi);letter-spacing:0}
 .featured{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
@@ -325,14 +334,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <span>Reels</span><span>AI stories</span><span>Motion</span><span>YouTube</span><span class="ar ar-only">الفكرة عليك.. والإبداع عليّا</span><span class="en-only">You bring the idea, I bring the creativity</span>
 </div></div>
 
-<section id="clients" data-tone="light">
-  <div class="wrap">
-    <h2 class="xl h2">Client work</h2>
-    <p class="lead">Real projects I edited for clients.</p>
-    <div class="grid clientgrid" id="clientGrid"></div>
-  </div>
-</section>
-
 <section class="dark" id="work" data-tone="dark">
   <div class="wrap">
     <h2 class="xl h2">Work</h2>
@@ -343,6 +344,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       <button role="tab" aria-selected="false" data-cat="ai">AI stories</button>
     </div>
     <div class="grid" id="grid"></div>
+    <div class="clients" id="clients">
+      <button class="clients-btn" id="clientsBtn" type="button" aria-expanded="false" aria-controls="clientsPanel">
+        <span><b>Client work</b><small>Real projects I edited for clients</small></span><i aria-hidden="true"></i>
+      </button>
+      <div class="clients-panel" id="clientsPanel" hidden>
+        <div class="grid clientgrid" id="clientGrid"></div>
+      </div>
+    </div>
   </div>
 </section>
 <div class="hire-pop" id="hirePop" hidden>
@@ -507,6 +516,13 @@ v.addEventListener('loadeddata',()=>{document.getElementById('reelbox').hidden=f
 const GMAIL='https://mail.google.com/mail/?view=cm&fs=1&to=work@moustafakhalel.com&su='+encodeURIComponent('Video editing project');
 const isPhone=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 document.querySelectorAll('a.email').forEach(a=>a.addEventListener('click',e=>{if(isPhone)return;e.preventDefault();window.open(GMAIL,'_blank','noopener')}));
+
+// Client work: hidden until the visitor opens it
+const cBtn=document.getElementById('clientsBtn'),cPanel=document.getElementById('clientsPanel');
+function openClients(open){cPanel.hidden=!open;cBtn.setAttribute('aria-expanded',String(open))}
+cBtn.addEventListener('click',()=>openClients(cPanel.hidden));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#clients"]');if(!a)return;e.preventDefault();openClients(true);document.getElementById('clients').scrollIntoView({behavior:'smooth',block:'start'})});
+if(location.hash==='#clients')openClients(true);
 
 // "Hire me" opens a small menu: email, Instagram, Fiverr
 const hirePop=document.getElementById('hirePop');
