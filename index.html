@@ -55,7 +55,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem
 @keyframes blink{50%{opacity:.2}}
 .tcode{font-family:var(--display);font-variation-settings:"wdth" 75;font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 nav ul{display:flex;gap:1.6rem;list-style:none;align-items:center}
-nav ul a{text-decoration:none;font-size:.95rem;font-weight:400}
+nav ul a{text-decoration:none;font-size:.95rem;font-weight:400;white-space:nowrap}
+.mark{white-space:nowrap}
 nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
 .hire{background:var(--ink);color:var(--cream)!important;padding:.5rem 1.1rem;border-radius:999px;font-weight:600!important}
 .hire:hover{text-decoration:none!important;background:var(--cobalt)}
@@ -172,6 +173,11 @@ section{padding:7rem 0}
 .tile{position:relative;border-radius:20px;overflow:hidden;background:var(--ink);aspect-ratio:9/16;border:0;padding:0;cursor:pointer;font:inherit;color:var(--cream);text-align:left}
 .tile.wide{aspect-ratio:16/10}
 .tile.big{grid-column:1/-1}
+.navclients{border:1.5px solid currentColor;border-radius:999px;padding:.45rem .95rem;font-weight:600!important;text-decoration:none!important}
+.clientgrid{grid-template-columns:repeat(auto-fill,minmax(240px,300px))}
+.clientgrid .channel{grid-column:auto/span 2;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:100%;background:transparent;color:var(--ink);border:2px dashed rgba(11,11,16,.3)}
+.tile .tag{position:absolute;z-index:2;top:.9rem;left:.9rem;background:var(--sun);color:var(--ink);font-weight:700;font-size:.78rem;letter-spacing:.03em;padding:.38rem .75rem;border-radius:999px;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+.tile .tag[dir=rtl]{font-family:var(--kufi);letter-spacing:0}
 .featured{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
 .featured .tile,.tile.big{display:block;width:100%;aspect-ratio:16/9}
 .featured .tile .cap,.tile.big .cap{padding:4rem 1.6rem 1.5rem}
@@ -243,7 +249,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   .about .photo{max-width:320px}
   section{padding:5rem 0}
 }
+@media (max-width:380px){.mark .dot{display:none}}
 @media (max-width:520px){
+  nav .wrap{gap:.5rem}
+  .navclients{padding:.3rem .55rem;font-size:.76rem!important}
+  nav ul{gap:.4rem}
+  nav .hire{padding:.36rem .7rem;font-size:.78rem!important}
+  .mark{font-size:.74rem;gap:.35rem}
+  .clientgrid{grid-template-columns:1fr}
+  .clientgrid .channel{grid-column:1/-1;min-height:0}
   .process-grid .steps{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .sound{padding:.45rem .9rem;font-size:.85rem}
@@ -266,6 +280,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <a class="mark" href="#top" aria-label="Moustafa Khalil, home"><span class="dot" aria-hidden="true"></span>MOUSTAFA KHALIL</a>
   <span class="tcode" id="tcode" aria-hidden="true">00:00:00:00</span>
   <ul>
+    <li><a class="navclients" href="#clients">Client work</a></li>
     <li class="opt"><a href="#work">Work</a></li>
     <li class="opt"><a href="#services">Services</a></li>
     <li class="opt"><a href="#about">About</a></li>
@@ -298,6 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       <p>I edit reels, short videos and YouTube videos, and I mix AI with editing to make content people stop scrolling for.</p>
       <div class="btns">
         <a class="btn btn-ink open-hire" href="#contact">Hire me</a>
+        <a class="btn btn-line" href="#clients">Client work</a>
         <a class="btn btn-line" href="#work">See my work</a>
       </div>
     </div>
@@ -309,13 +325,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <span>Reels</span><span>AI stories</span><span>Motion</span><span>YouTube</span><span class="ar ar-only">الفكرة عليك.. والإبداع عليّا</span><span class="en-only">You bring the idea, I bring the creativity</span>
 </div></div>
 
+<section id="clients" data-tone="light">
+  <div class="wrap">
+    <h2 class="xl h2">Client work</h2>
+    <p class="lead">Real projects I edited for clients.</p>
+    <div class="grid clientgrid" id="clientGrid"></div>
+  </div>
+</section>
+
 <section class="dark" id="work" data-tone="dark">
   <div class="wrap">
     <h2 class="xl h2">Work</h2>
     <p class="lead">Pick the kind of video you need.</p>
     <div class="tabs" role="tablist" aria-label="Work categories">
-      <button role="tab" aria-selected="true" data-cat="reels">Reels</button>
-      <button role="tab" aria-selected="false" data-cat="podcast">Podcast</button>
+      <button role="tab" aria-selected="true" data-cat="reels">Reels &amp; Podcast</button>
       <button role="tab" aria-selected="false" data-cat="youtube">YouTube</button>
       <button role="tab" aria-selected="false" data-cat="ai">AI stories</button>
     </div>
@@ -495,9 +518,17 @@ hirePop.querySelectorAll('.hire-opt').forEach(a=>a.addEventListener('click',()=>
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!hirePop.hidden)closeHire()});
 
 // ---- Work: add videos here ----
-// cat: reels | podcast | youtube | ai.  big:true = full-width 16:9, tall:true = 9:16
+// cat: reels (Reels & Podcast) | youtube | ai.  big:true = full-width 16:9, tall:true = 9:16
 // url: a YouTube link, or an .mp4 file in this repo (e.g. "work/reel1.mp4")
 // tall: true for vertical videos (reels, shorts)
+// Client projects: shown in their own section near the top. Add new ones here.
+// kind = the label on the video (Podcast, Ad, Reel...)
+const CLIENTS = [
+  {tall:true,kind:{en:"Podcast",ar:"بودكاست"},
+    title:{en:"Podcast clip",ar:"مقطع بودكاست"},
+    note:{en:"Arabic podcast · animated captions",ar:"بودكاست بترجمة متحركة"},
+    url:"work/podcast-1.mp4",poster:"work/podcast-1.jpg"}
+];
 // "How it works" video (English only, shown to everyone)
 const MEET = {
   title:{en:"Working with me",ar:"الشغل معايا"},
@@ -510,10 +541,6 @@ const WORKS = [
     title:{en:"12 editing styles",ar:"١٢ ستايل مونتاج"},
     note:{en:"One editor, twelve looks, in 80 seconds",ar:"مونتير واحد و١٢ ستايل في ٨٠ ثانية"},
     url:{en:"work/promo-en.mp4",ar:"work/promo-ar.mp4"},poster:{en:"work/promo-en.jpg",ar:"work/promo-ar.jpg"}},
-  {cat:"podcast",tall:true,
-    title:{en:"Podcast clip",ar:"مقطع بودكاست"},
-    note:{en:"Arabic podcast · animated captions",ar:"بودكاست بترجمة متحركة"},
-    url:"work/podcast-1.mp4",poster:"work/podcast-1.jpg"},
   {cat:"youtube",big:true,
     title:{en:"Showreel",ar:"الشوريل"},
     note:{en:"Editing, AI and motion graphics in 100 seconds",ar:"مونتاج وذكاء اصطناعي وموشن جرافيك في ١٠٠ ثانية"},
@@ -521,7 +548,6 @@ const WORKS = [
 ];
 const HOME = {
   reels:{name:"@mooustafa74 on Instagram",what:"Reels I've edited",url:"https://www.instagram.com/mooustafa74/"},
-  podcast:{name:"Send me your episode and I'll cut it into clips",what:"Podcast editing",hire:true},
   ai:{name:"@be.qalbak on Instagram",what:"AI stories",url:"https://www.instagram.com/be.qalbak/"},
   youtube:{name:"Fiverr portfolio",what:"Client edits",url:"https://www.fiverr.com/users/moustafa744/portfolio"}
 };
@@ -535,6 +561,7 @@ function tile(w){
   const img=id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':poster;
   el.innerHTML=(img?'<img loading="lazy" alt="">':'')+'<span class="play" aria-hidden="true"></span><span class="cap"><b></b><span></span></span>';
   if(img)el.querySelector('img').src=img;
+  if(w.kind){const t=document.createElement('span');t.className='tag';t.textContent=pick(w.kind);if(curLang()==='ar'){t.dir='rtl';t.lang='ar'}el.prepend(t)}
   el.querySelector('b').textContent=title;el.querySelector('.cap span').textContent=pick(w.note)||'';
   if(typeof w.title==='object'&&curLang()==='ar'){const c=el.querySelector('.cap');c.dir='rtl';c.lang='ar'}
   el.setAttribute('aria-label','Play: '+(title||'video'));
@@ -556,7 +583,7 @@ function show(cat){
   grid.append(channel(cat));
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));
-function renderWork(){document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
+function renderWork(){const cg=document.getElementById('clientGrid'),cta=document.createElement('a');cta.className='channel open-hire';cta.href='#contact';cta.innerHTML='<div><b>Your project next?</b><span>Tell me about your video and I&#39;ll reply fast.</span></div><em>Hire me</em>';cg.replaceChildren(...CLIENTS.map(tile),cta);document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
 renderWork();
 const lb=document.getElementById('lightbox'),lbf=document.getElementById('lbFrame');
 function openLB(w,id){
