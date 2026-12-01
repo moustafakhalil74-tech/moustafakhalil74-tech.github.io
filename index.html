@@ -174,15 +174,8 @@ section{padding:7rem 0}
 .tile.wide{aspect-ratio:16/10}
 .tile.big{grid-column:1/-1}
 .navclients{border:1.5px solid currentColor;border-radius:999px;padding:.45rem .95rem;font-weight:600!important;text-decoration:none!important}
-.clients{scroll-margin-top:80px;margin-top:3.5rem;border-top:1px solid rgba(244,239,230,.18);padding-top:2rem}
-.clients-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--sun);color:var(--ink);border:0;border-radius:22px;padding:1.5rem 1.8rem;cursor:pointer;font:inherit;text-align:left;transition:transform .2s}
-.clients-btn:hover{transform:translateY(-2px)}
-.clients-btn b{display:block;font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:900;font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:-.025em;line-height:1.05}
-.clients-btn small{font-size:1rem;opacity:.75}
-.clients-btn i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);position:relative;transition:transform .3s}
-.clients-btn i::before,.clients-btn i::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2.5px;background:var(--sun);transform:translate(-50%,-50%)}
-.clients-btn i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
-.clients-btn[aria-expanded="true"] i::after{transform:translate(-50%,-50%) rotate(0)}
+.clients{scroll-margin-top:80px;margin-top:4.5rem;border-top:1px solid rgba(244,239,230,.18);padding-top:3rem}
+.clients-h{font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(2.2rem,6vw,4.4rem);letter-spacing:-.035em;line-height:.95;text-transform:uppercase;margin-bottom:.8rem}
 .clientgrid{grid-template-columns:repeat(auto-fill,minmax(240px,300px))}
 .clientgrid .channel{grid-column:auto/span 2;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:100%;background:transparent;color:var(--cream);border:2px dashed rgba(244,239,230,.35)}
 .tile .tag{position:absolute;z-index:2;top:.9rem;left:.9rem;background:var(--sun);color:var(--ink);font-weight:700;font-size:.78rem;letter-spacing:.03em;padding:.38rem .75rem;border-radius:999px;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
@@ -345,12 +338,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
     </div>
     <div class="grid" id="grid"></div>
     <div class="clients" id="clients">
-      <button class="clients-btn" id="clientsBtn" type="button" aria-expanded="false" aria-controls="clientsPanel">
-        <span><b>Client work</b><small>Real projects I edited for clients</small></span><i aria-hidden="true"></i>
-      </button>
-      <div class="clients-panel" id="clientsPanel" hidden>
-        <div class="grid clientgrid" id="clientGrid"></div>
+      <h3 class="clients-h">Client work</h3>
+      <p class="lead">Real projects I edited for clients.</p>
+      <div class="tabs ctabs" role="tablist" aria-label="Client work categories">
+        <button role="tab" aria-selected="true" data-ccat="podcast">Podcast &amp; Reels</button>
+        <button role="tab" aria-selected="false" data-ccat="ads">Ads</button>
       </div>
+      <div class="grid clientgrid" id="clientGrid"></div>
     </div>
   </div>
 </section>
@@ -517,13 +511,6 @@ const GMAIL='https://mail.google.com/mail/?view=cm&fs=1&to=work@moustafakhalel.c
 const isPhone=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 document.querySelectorAll('a.email').forEach(a=>a.addEventListener('click',e=>{if(isPhone)return;e.preventDefault();window.open(GMAIL,'_blank','noopener')}));
 
-// Client work: hidden until the visitor opens it
-const cBtn=document.getElementById('clientsBtn'),cPanel=document.getElementById('clientsPanel');
-function openClients(open){cPanel.hidden=!open;cBtn.setAttribute('aria-expanded',String(open))}
-cBtn.addEventListener('click',()=>openClients(cPanel.hidden));
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#clients"]');if(!a)return;e.preventDefault();openClients(true);document.getElementById('clients').scrollIntoView({behavior:'smooth',block:'start'})});
-if(location.hash==='#clients')openClients(true);
-
 // "Hire me" opens a small menu: email, Instagram, Fiverr
 const hirePop=document.getElementById('hirePop');
 const closeHire=()=>{hirePop.hidden=true};
@@ -537,10 +524,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!hirePop.hidden)closeHire()}
 // cat: reels (Reels & Podcast) | youtube | ai.  big:true = full-width 16:9, tall:true = 9:16
 // url: a YouTube link, or an .mp4 file in this repo (e.g. "work/reel1.mp4")
 // tall: true for vertical videos (reels, shorts)
-// Client projects: shown in their own section near the top. Add new ones here.
-// kind = the label on the video (Podcast, Ad, Reel...)
+// Client projects, shown under Work. cat: podcast (Podcast & Reels) | ads
+// kind = the yellow label on the video. Add new videos here.
 const CLIENTS = [
-  {tall:true,kind:{en:"Podcast",ar:"بودكاست"},
+  {cat:"podcast",tall:true,kind:{en:"Podcast",ar:"بودكاست"},
     title:{en:"Podcast clip",ar:"مقطع بودكاست"},
     note:{en:"Arabic podcast · animated captions",ar:"بودكاست بترجمة متحركة"},
     url:"work/podcast-1.mp4",poster:"work/podcast-1.jpg"}
@@ -567,7 +554,7 @@ const HOME = {
   ai:{name:"@be.qalbak on Instagram",what:"AI stories",url:"https://www.instagram.com/be.qalbak/"},
   youtube:{name:"Fiverr portfolio",what:"Client edits",url:"https://www.fiverr.com/users/moustafa744/portfolio"}
 };
-const grid=document.getElementById('grid'),tabs=[...document.querySelectorAll('.tabs button')];
+const grid=document.getElementById('grid'),tabs=[...document.querySelectorAll('.tabs:not(.ctabs) button')],ctabs=[...document.querySelectorAll('.ctabs button')];
 const ytId=u=>{const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
 // a value can be plain, or {en:..., ar:...} to follow the visitor's language
 const pick=x=>x&&typeof x==='object'?(x[curLang()]||x.en):x;
@@ -599,7 +586,16 @@ function show(cat){
   grid.append(channel(cat));
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));
-function renderWork(){const cg=document.getElementById('clientGrid'),cta=document.createElement('a');cta.className='channel open-hire';cta.href='#contact';cta.innerHTML='<div><b>Your project next?</b><span>Tell me about your video and I&#39;ll reply fast.</span></div><em>Hire me</em>';cg.replaceChildren(...CLIENTS.map(tile),cta);document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
+const CTA={podcast:['Your podcast next?','Send me your episode and I&#39;ll cut it into clips.'],ads:['Your ad next?','Tell me about your product and I&#39;ll make the ad.']};
+function showClients(cat){
+  ctabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ccat===cat)));
+  const cg=document.getElementById('clientGrid'),cta=document.createElement('a');
+  cta.className='channel open-hire';cta.href='#contact';
+  cta.innerHTML='<div><b>'+CTA[cat][0]+'</b><span>'+CTA[cat][1]+'</span></div><em>Hire me</em>';
+  cg.replaceChildren(...CLIENTS.filter(w=>w.cat===cat).map(tile),cta);
+}
+ctabs.forEach(b=>b.addEventListener('click',()=>showClients(b.dataset.ccat)));
+function renderWork(){const cs=ctabs.find(b=>b.getAttribute('aria-selected')==='true');showClients(cs?cs.dataset.ccat:'podcast');document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
 renderWork();
 const lb=document.getElementById('lightbox'),lbf=document.getElementById('lbFrame');
 function openLB(w,id){
