@@ -567,9 +567,9 @@ const WORKS = [
     url:{en:"work/showreel-en.mp4",ar:"work/showreel-ar.mp4"},poster:{en:"work/showreel-en.jpg",ar:"work/showreel-ar.jpg"}}
 ];
 const HOME = {
-  reels:{name:"@mooustafa74 on Instagram",what:"Reels I've edited",url:"https://www.instagram.com/mooustafa74/"},
+  reels:{name:"Fiverr portfolio",what:"More reels & podcast edits",url:"https://www.fiverr.com/users/moustafa744/portfolio",btn:"Open Fiverr"},
   ai:{name:"@be.qalbak on Instagram",what:"AI stories",url:"https://www.instagram.com/be.qalbak/"},
-  youtube:{name:"Fiverr portfolio",what:"Client edits",url:"https://www.fiverr.com/users/moustafa744/portfolio"}
+  youtube:{name:"Fiverr portfolio",what:"More YouTube edits",url:"https://www.fiverr.com/users/moustafa744/portfolio",btn:"Open Fiverr"}
 };
 const grid=document.getElementById('grid'),tabs=[...document.querySelectorAll('.tabs:not(.ctabs) button')],ctabs=[...document.querySelectorAll('.ctabs button')];
 const ytId=u=>{const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
@@ -592,7 +592,7 @@ function channel(cat){
   const h=HOME[cat],a=document.createElement('a');
   if(h.hire){a.className='channel open-hire';a.href='#contact'}
   else{a.className='channel';a.href=h.url;a.target='_blank';a.rel='noopener'}
-  a.innerHTML='<div><b></b><span></span></div><em>'+(h.hire?'Hire me':'Watch there')+'</em>';
+  a.innerHTML='<div><b></b><span></span></div><em>'+(h.hire?'Hire me':(h.btn||'Watch there'))+'</em>';
   a.querySelector('b').textContent=h.what;a.querySelector('span').textContent=h.name;
   return a;
 }
