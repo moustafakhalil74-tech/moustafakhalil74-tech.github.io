@@ -174,10 +174,34 @@ section{padding:7rem 0}
 .tile.wide{aspect-ratio:16/10}
 .tile.big{grid-column:1/-1}
 .clientgrid .tile{box-shadow:0 0 0 1px rgba(244,239,230,.14)}
-.brand-h{grid-column:1/-1;display:flex;align-items:center;gap:.8rem;padding-top:1.4rem;border-top:1px solid rgba(244,239,230,.16)}
-.brand-h:first-child{padding-top:0;border-top:0}
-.brand-h b{font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:900;font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.02em}
-.brand-h span{background:var(--sun);color:var(--ink);font-weight:700;font-size:.8rem;padding:.3rem .7rem;border-radius:999px}
+.trusted{margin-top:1.6rem;font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .55rem}
+.trusted span{opacity:.6}
+.trusted a{font-family:var(--display);font-variation-settings:"wdth" 110;font-weight:800;text-decoration:none;color:inherit;border-bottom:2px solid var(--sun)}
+.trusted i{opacity:.35;font-style:normal}
+#clientGrid{grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.proj{position:relative;display:block;aspect-ratio:4/5;border:0;padding:0;border-radius:24px;overflow:hidden;background:#1b1b22;color:var(--cream);cursor:pointer;text-align:left;font:inherit;box-shadow:0 0 0 1px rgba(244,239,230,.12)}
+.proj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.proj:hover img,.proj:focus-visible img{transform:scale(1.05)}
+.proj::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,16,0) 45%,rgba(11,11,16,.92) 100%)}
+.proj-count{position:absolute;z-index:2;top:1rem;left:1rem;background:var(--sun);color:var(--ink);font-weight:700;font-size:.82rem;padding:.38rem .8rem;border-radius:999px}
+.proj-txt{position:absolute;z-index:2;left:1.3rem;right:5.5rem;bottom:1.3rem}
+.proj-txt small{display:block;font-size:.85rem;opacity:.8;margin-bottom:.3rem}
+.proj-txt b{display:block;font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:900;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.025em;line-height:1}
+.proj-go{position:absolute;z-index:2;right:1.2rem;bottom:1.3rem;background:var(--cream);color:var(--ink);font-weight:700;font-size:.85rem;padding:.55rem 1rem;border-radius:999px;transition:background .2s}
+.proj:hover .proj-go{background:var(--sun)}
+#clientGrid .proj-cta{grid-column:auto;min-height:0;height:100%}
+.proj-pop{position:fixed;inset:0;z-index:55;background:rgba(11,11,16,.8);backdrop-filter:blur(6px);overflow-y:auto;padding:3vh 1rem}
+.proj-pop[hidden]{display:none}
+html.locked{overflow:hidden}
+.proj-sheet{position:relative;max-width:1100px;margin:0 auto;background:var(--ink);color:var(--cream);border-radius:28px;padding:2.6rem 2rem 2.2rem;box-shadow:0 0 0 1px rgba(244,239,230,.12),0 40px 100px -30px rgba(0,0,0,.8)}
+.proj-x{z-index:3;position:absolute;top:1rem;right:1.2rem;width:44px;height:44px;border-radius:50%;border:0;background:rgba(244,239,230,.1);color:var(--cream);font-size:1.8rem;line-height:1;cursor:pointer}
+.proj-kicker[dir=rtl]{text-align:left;font-family:var(--kufi)}
+.proj-kicker{padding-right:3.5rem;font-size:.9rem;opacity:.7;margin-bottom:.4rem}
+.proj-sheet h3{font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(2.4rem,7vw,5rem);letter-spacing:-.035em;line-height:.95;text-transform:uppercase}
+.proj-about{max-width:60ch;margin:.9rem 0 0;font-size:1.05rem;opacity:.85}
+.proj-about[dir=rtl]{font-family:var(--kufi)}
+.proj-sheet .grid{margin-top:1.8rem}
+.proj-hire{margin-top:2rem;display:inline-flex}
 .channel.cta{background:transparent;color:var(--cream);border:2px dashed rgba(244,239,230,.35)}
 .navclients{border:1.5px solid currentColor;border-radius:999px;padding:.45rem .95rem;font-weight:600!important;text-decoration:none!important}
 .clients{scroll-margin-top:80px;margin-top:4.5rem;border-top:1px solid rgba(244,239,230,.18);padding-top:3rem}
@@ -241,6 +265,7 @@ footer{background:var(--ink);color:var(--cream);padding:1.6rem 0;font-size:.9rem
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 @media (max-width:900px){
+  #clientGrid{grid-template-columns:1fr 1fr}
   .process-grid{grid-template-columns:1fr}
   .featured{grid-template-columns:1fr}
   nav ul li.opt{display:none}
@@ -259,6 +284,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 }
 @media (max-width:380px){.mark .dot{display:none}}
 @media (max-width:520px){
+  #clientGrid{grid-template-columns:1fr}
+  .proj{aspect-ratio:5/6}
+  .proj-sheet{padding:2.4rem 1rem 1.6rem;border-radius:22px}
   nav .wrap{gap:.5rem}
   .navclients{padding:.3rem .55rem;font-size:.76rem!important}
   nav ul{gap:.4rem}
@@ -330,6 +358,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
         <a class="btn btn-line" href="#work">See my work</a>
       </div>
     </div>
+    <p class="trusted"><span>Client work for</span> <a href="#clients" data-proj="Queen B">Queen B</a> <i>·</i> <a href="#clients" data-proj="Telda">Telda</a> <i>·</i> <a href="#clients" data-proj="Podcast">Arabic podcasts</a></p>
   </div>
 </header>
 
@@ -367,6 +396,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
     <a class="hire-opt opt-mail email" href="mailto:work@moustafakhalel.com?subject=Video%20editing%20project"><b>Email</b><span>work@moustafakhalel.com</span></a>
     <a class="hire-opt opt-ig" href="https://ig.me/m/mooustafa74" target="_blank" rel="noopener"><b>Instagram</b><span>@mooustafa74</span></a>
     <a class="hire-opt opt-fv" href="https://www.fiverr.com/users/moustafa744/portfolio" target="_blank" rel="noopener"><b>Fiverr</b><span>Order on Fiverr</span></a>
+  </div>
+</div>
+<div class="proj-pop" id="projPop" hidden>
+  <div class="proj-sheet" role="dialog" aria-modal="true" aria-labelledby="projTitle">
+    <button class="proj-x" id="projX" type="button" aria-label="Close">×</button>
+    <p class="proj-kicker" id="projKicker"></p>
+    <h3 id="projTitle"></h3>
+    <p class="proj-about" id="projAbout"></p>
+    <div class="grid clientgrid" id="projGrid"></div>
+    <a class="btn btn-sun open-hire proj-hire" href="#contact">Want something like this? Hire me</a>
   </div>
 </div>
 <div class="lightbox" id="lightbox" hidden><button class="lb-close" id="lbClose" aria-label="Close video">×</button><div class="lb-frame" id="lbFrame"></div></div>
@@ -536,7 +575,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!hirePop.hidden)closeHire()}
 // url: a YouTube link, or an .mp4 file in this repo (e.g. "work/reel1.mp4")
 // tall: true for vertical videos (reels, shorts)
 // Client projects, shown under Work. cat: ads | podcast (Podcast & Reels)
-// ads also need brand: each brand gets its own block (name + number of videos), in the order they appear here
+// every item needs brand: each brand is one card (cover + count); its videos open when the card is clicked. Card details live in PROJECTS.
 // kind = the yellow label on the video. Add new videos here.
 const CLIENTS = [
   {cat:"ads",brand:"Queen B",tall:true,kind:"Queen B · Ad",
@@ -559,11 +598,23 @@ const CLIENTS = [
     title:{en:"Telda: Chat story",ar:"تيلدا: قصة شات"},
     note:{en:"Ad told through a group chat",ar:"إعلان بأسلوب محادثة جروب"},
     url:"work/telda-chat.mp4",poster:"work/telda-chat.jpg"},
-  {cat:"podcast",tall:true,kind:{en:"Podcast",ar:"بودكاست"},
+  {cat:"podcast",brand:"Podcast",tall:true,kind:{en:"Podcast",ar:"بودكاست"},
     title:{en:"Podcast clip",ar:"مقطع بودكاست"},
     note:{en:"Arabic podcast · animated captions",ar:"بودكاست بترجمة متحركة"},
     url:"work/podcast-1.mp4",poster:"work/podcast-1.jpg"}
 ];
+// One card per brand/project in Client work. Clicking it opens all its videos.
+const PROJECTS = {
+  "Queen B":{cover:"work/queenb-royal.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
+    type:{en:"Skincare brand · Ads",ar:"براند عناية بالبشرة · إعلانات"},
+    about:{en:"Three ads for one cream, each in its own style: royal, playful and luxury.",ar:"٣ إعلانات لنفس الكريم، كل واحد بستايل مختلف: ملكي ومرح وفاخر."}},
+  "Telda":{cover:"work/telda-cover.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
+    type:{en:"Fintech app · Ads",ar:"تطبيق فلوس · إعلانات"},
+    about:{en:"Two ads for a money app: one in motion graphics, one told as a group chat.",ar:"إعلانين لتطبيق فلوس: واحد موشن جرافيك وواحد على شكل شات جروب."}},
+  "Podcast":{cover:"work/podcast-1.jpg",unit:["clip","clips"],uar:["مقطع","مقاطع","مقطعين"],
+    type:{en:"Arabic podcast · Clips",ar:"بودكاست عربي · مقاطع"},
+    about:{en:"Vertical clips cut from long episodes, with animated captions.",ar:"مقاطع طولية من حلقات طويلة بترجمة متحركة."}}
+};
 // "How it works" video (English only, shown to everyone)
 const MEET = {
   title:{en:"Working with me",ar:"الشغل معايا"},
@@ -619,25 +670,49 @@ function show(cat){
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));
 const CTA={podcast:['Your podcast next?','Send me your episode and I&#39;ll cut it into clips.'],ads:['Your ad next?','Tell me about your product and I&#39;ll make the ad.']};
+function projCard(name,list){
+  const P=PROJECTS[name]||{},el=document.createElement('button'),n=list.length,u=P.unit||['video','videos'];
+  el.className='proj';el.type='button';
+  el.innerHTML='<img loading="lazy" alt=""><span class="proj-count"></span><span class="proj-txt"><small></small><b></b></span><span class="proj-go" aria-hidden="true">View</span>';
+  el.querySelector('img').src=P.cover||pick(list[0].poster);
+  el.querySelector('.proj-count').textContent=n+' '+(n===1?u[0]:u[1]);
+  el.querySelector('small').textContent=pick(P.type)||'';
+  el.querySelector('b').textContent=name;
+  el.setAttribute('aria-label','Open '+name+': '+n+' '+(n===1?u[0]:u[1]));
+  el.addEventListener('click',()=>openProject(name));
+  return el;
+}
 function showClients(cat){
   ctabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ccat===cat)));
   const cg=document.getElementById('clientGrid'),cta=document.createElement('a');
-  cta.className='channel open-hire';cta.href='#contact';
+  cta.className='channel open-hire proj-cta';cta.href='#contact';
   cta.innerHTML='<div><b>'+CTA[cat][0]+'</b><span>'+CTA[cat][1]+'</span></div><em>Hire me</em>';
-  const items=CLIENTS.filter(w=>w.cat===cat),brands=[...new Set(items.map(w=>w.brand).filter(Boolean))],out=[];
-  // one block per brand: its name and number of videos, then its videos
-  brands.forEach(b=>{
-    const list=items.filter(w=>w.brand===b),h=document.createElement('div');
-    h.className='brand-h';h.innerHTML='<b></b><span></span>';
-    h.querySelector('b').textContent=b;
-    h.querySelector('span').textContent=list.length+(list.length===1?' video':' videos');
-    out.push(h,...list.map(tile));
-  });
-  out.push(...items.filter(w=>!w.brand).map(tile));
-  cg.replaceChildren(...out,cta);
+  const items=CLIENTS.filter(w=>w.cat===cat),brands=[...new Set(items.map(w=>w.brand).filter(Boolean))];
+  cg.replaceChildren(...brands.map(b=>projCard(b,items.filter(w=>w.brand===b))),...items.filter(w=>!w.brand).map(tile),cta);
 }
+const projPop=document.getElementById('projPop');
+let projOpen=null;
+function openProject(name){
+  const P=PROJECTS[name]||{},list=CLIENTS.filter(w=>w.brand===name),n=list.length,u=P.unit||['video','videos'],ab=document.getElementById('projAbout');
+  projOpen=name;
+  const kk=document.getElementById('projKicker');
+  if(curLang()==='ar'){const ua=P.uar||['فيديو','فيديوهات'];kk.textContent=(pick(P.type)||'')+' · '+(n===1?ua[0]+' واحد':n===2&&ua[2]?ua[2]:n.toLocaleString('ar-EG')+' '+ua[1]);kk.dir='rtl';kk.lang='ar'}
+  else{kk.textContent=(pick(P.type)||'')+'  ·  '+n+' '+(n===1?u[0]:u[1]);kk.removeAttribute('dir');kk.removeAttribute('lang')}
+  document.getElementById('projTitle').textContent=name;
+  ab.textContent=pick(P.about)||'';
+  if(curLang()==='ar'){ab.dir='rtl';ab.lang='ar'}else{ab.removeAttribute('dir');ab.removeAttribute('lang')}
+  document.getElementById('projGrid').replaceChildren(...list.map(tile));
+  projPop.hidden=false;document.documentElement.classList.add('locked');
+  projPop.scrollTop=0;document.getElementById('projX').focus();
+}
+document.querySelectorAll('[data-proj]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openProject(a.dataset.proj)}));
+function closeProject(){projPop.hidden=true;projOpen=null;document.documentElement.classList.remove('locked')}
+document.getElementById('projX').addEventListener('click',closeProject);
+projPop.addEventListener('click',e=>{if(e.target===projPop)closeProject()});
+projPop.querySelector('.proj-hire').addEventListener('click',closeProject);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!projPop.hidden&&document.getElementById('lightbox').hidden)closeProject()});
 ctabs.forEach(b=>b.addEventListener('click',()=>showClients(b.dataset.ccat)));
-function renderWork(){const cs=ctabs.find(b=>b.getAttribute('aria-selected')==='true');showClients(cs?cs.dataset.ccat:'ads');document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
+function renderWork(){if(projOpen)openProject(projOpen);const cs=ctabs.find(b=>b.getAttribute('aria-selected')==='true');showClients(cs?cs.dataset.ccat:'ads');document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
 renderWork();
 const lb=document.getElementById('lightbox'),lbf=document.getElementById('lbFrame');
 function openLB(w,id){
