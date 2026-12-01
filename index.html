@@ -532,15 +532,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!hirePop.hidden)closeHire()}
 // Client projects, shown under Work. cat: ads | podcast (Podcast & Reels)
 // kind = the yellow label on the video. Add new videos here.
 const CLIENTS = [
-  {cat:"ads",tall:true,kind:{en:"Ad · Queen B",ar:"إعلان · كوين بي"},
+  {cat:"ads",tall:true,kind:"Queen B · Ad",
     title:{en:"Queen B: Royal Collection",ar:"كوين بي: المجموعة الملكية"},
     note:{en:"Ad for the full product line",ar:"إعلان للمجموعة كاملة"},
     url:"work/queenb-royal.mp4",poster:"work/queenb-royal.jpg"},
-  {cat:"ads",tall:true,kind:{en:"Ad · Queen B",ar:"إعلان · كوين بي"},
+  {cat:"ads",tall:true,kind:"Queen B · Ad",
     title:{en:"Queen B: Pop",ar:"كوين بي: ستايل مرح"},
     note:{en:"Bright, playful skincare ad",ar:"إعلان عناية بالبشرة بألوان مبهجة"},
     url:"work/queenb-pop.mp4",poster:"work/queenb-pop.jpg"},
-  {cat:"ads",tall:true,kind:{en:"Ad · Queen B",ar:"إعلان · كوين بي"},
+  {cat:"ads",tall:true,kind:"Queen B · Ad",
     title:{en:"Queen B: Noir",ar:"كوين بي: ستايل فاخر"},
     note:{en:"Luxury product ad",ar:"إعلان منتج بستايل فاخر"},
     url:"work/queenb-noir.mp4",poster:"work/queenb-noir.jpg"},
@@ -581,7 +581,7 @@ function tile(w){
   const img=id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':poster;
   el.innerHTML=(img?'<img loading="lazy" alt="">':'')+'<span class="play" aria-hidden="true"></span><span class="cap"><b></b><span></span></span>';
   if(img)el.querySelector('img').src=img;
-  if(w.kind){const t=document.createElement('span');t.className='tag';t.textContent=pick(w.kind);if(curLang()==='ar'){t.dir='rtl';t.lang='ar'}el.prepend(t)}
+  if(w.kind){const t=document.createElement('span');t.className='tag';t.textContent=pick(w.kind);if(curLang()==='ar'&&typeof w.kind==='object'){t.dir='rtl';t.lang='ar'}el.prepend(t)}
   el.querySelector('b').textContent=title;el.querySelector('.cap span').textContent=pick(w.note)||'';
   if(typeof w.title==='object'&&curLang()==='ar'){const c=el.querySelector('.cap');c.dir='rtl';c.lang='ar'}
   el.setAttribute('aria-label','Play: '+(title||'video'));
