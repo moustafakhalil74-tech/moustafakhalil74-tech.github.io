@@ -201,6 +201,7 @@ html.locked{overflow:hidden}
 .proj-about{max-width:60ch;margin:.9rem 0 0;font-size:1.05rem;opacity:.85}
 .proj-about[dir=rtl]{font-family:var(--kufi)}
 .proj-sheet .grid{margin-top:1.8rem}
+#projGrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .proj-hire{margin-top:2rem;display:inline-flex}
 .channel.cta{background:transparent;color:var(--cream);border:2px dashed rgba(244,239,230,.35)}
 .navclients{border:1.5px solid currentColor;border-radius:999px;padding:.45rem .95rem;font-weight:600!important;text-decoration:none!important}
@@ -294,6 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   nav .hire{padding:.36rem .7rem;font-size:.78rem!important}
   .mark{font-size:.74rem;gap:.35rem}
   .clientgrid{grid-template-columns:1fr 1fr;gap:.7rem}
+  #projGrid{grid-template-columns:1fr 1fr}
   .clientgrid .tile .cap{padding:2rem .7rem .7rem}
   .clientgrid .tile .cap b{font-size:.95rem}
   .clientgrid .tile .cap span{font-size:.75rem}
@@ -595,6 +597,14 @@ const CLIENTS = [
     note:{en:"Luxury product ad",ar:"إعلان منتج بستايل فاخر"},
     url:"work/queenb-noir.mp4",poster:"work/queenb-noir.jpg"},
   {cat:"ads",brand:"Telda",tall:true,kind:"Telda · Ad",
+    title:{en:"Telda: No change?",ar:"تيلدا: مفيش فكة"},
+    note:{en:"Street story: no change at the kiosk, so pay with Telda",ar:"قصة من الشارع: مفيش فكة؟ ادفع بتيلدا"},
+    url:"work/telda-fakka.mp4",poster:"work/telda-fakka.jpg"},
+  {cat:"ads",brand:"Telda",tall:true,kind:"Telda · Ad",
+    title:{en:"Telda: The card",ar:"تيلدا: الكارت"},
+    note:{en:"Motion graphics: the card, transfers and splitting the bill",ar:"موشن جرافيك للكارت والتحويل وتقسيم الحساب"},
+    url:"work/telda-card.mp4",poster:"work/telda-card.jpg"},
+  {cat:"ads",brand:"Telda",tall:true,kind:"Telda · Ad",
     title:{en:"Telda: Motion graphics",ar:"تيلدا: موشن جرافيك"},
     note:{en:"Fintech app ad, full-screen motion",ar:"إعلان تطبيق تيلدا بالموشن جرافيك"},
     url:"work/telda-motion.mp4",poster:"work/telda-motion.jpg"},
@@ -614,7 +624,7 @@ const PROJECTS = {
     about:{en:"Three ads for one cream, each in its own style: royal, playful and luxury.",ar:"٣ إعلانات لنفس الكريم، كل واحد بستايل مختلف: ملكي ومرح وفاخر."}},
   "Telda":{cover:"work/telda-cover.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
     type:{en:"Fintech app · Ads",ar:"تطبيق فلوس · إعلانات"},
-    about:{en:"Two ads for a money app: one in motion graphics, one told as a group chat.",ar:"إعلانين لتطبيق فلوس: واحد موشن جرافيك وواحد على شكل شات جروب."}},
+    about:{en:"Four ads for a money app: a street story, motion graphics and a group chat.",ar:"٤ إعلانات لتطبيق فلوس: قصة من الشارع، وموشن جرافيك، وشات جروب."}},
   "Podcast":{cover:"work/podcast-1.jpg",unit:["clip","clips"],uar:["مقطع","مقاطع","مقطعين"],
     type:{en:"Arabic podcast · Clips",ar:"بودكاست عربي · مقاطع"},
     about:{en:"Vertical clips cut from long episodes, with animated captions.",ar:"مقاطع طولية من حلقات طويلة بترجمة متحركة."}}
