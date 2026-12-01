@@ -204,8 +204,9 @@ html.locked{overflow:hidden}
 .proj-hire{margin-top:2rem;display:inline-flex}
 .channel.cta{background:transparent;color:var(--cream);border:2px dashed rgba(244,239,230,.35)}
 .navclients{border:1.5px solid currentColor;border-radius:999px;padding:.45rem .95rem;font-weight:600!important;text-decoration:none!important}
-.clients{scroll-margin-top:80px;margin-top:4.5rem;border-top:1px solid rgba(244,239,230,.18);padding-top:3rem}
-.clients-h{font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(2.2rem,6vw,4.4rem);letter-spacing:-.035em;line-height:.95;text-transform:uppercase;margin-bottom:.8rem}
+#clients{padding-bottom:4.5rem}
+#clients + #work{padding-top:0}
+#clients + #work .wrap{border-top:1px solid rgba(244,239,230,.16);padding-top:4.5rem}
 .clientgrid{grid-template-columns:repeat(auto-fill,minmax(240px,300px))}
 .clientgrid .channel{grid-column:auto/span 2;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:100%;background:transparent;color:var(--cream);border:2px dashed rgba(244,239,230,.35)}
 .tile .tag{position:absolute;z-index:2;top:.9rem;left:.9rem;background:var(--sun);color:var(--ink);font-weight:700;font-size:.78rem;letter-spacing:.03em;padding:.38rem .75rem;border-radius:999px;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
@@ -367,25 +368,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <span>Reels</span><span>AI stories</span><span>Motion</span><span>YouTube</span><span class="ar ar-only">الفكرة عليك.. والإبداع عليّا</span><span class="en-only">You bring the idea, I bring the creativity</span>
 </div></div>
 
+<section class="dark" id="clients" data-tone="dark">
+  <div class="wrap">
+    <h2 class="xl h2">Client work</h2>
+    <p class="lead">Real projects I edited for clients.</p>
+    <div class="tabs ctabs" role="tablist" aria-label="Client work categories">
+      <button role="tab" aria-selected="true" data-ccat="ads">Ads</button>
+      <button role="tab" aria-selected="false" data-ccat="podcast">Podcast &amp; Reels</button>
+    </div>
+    <div class="grid clientgrid" id="clientGrid"></div>
+  </div>
+</section>
+
 <section class="dark" id="work" data-tone="dark">
   <div class="wrap">
     <h2 class="xl h2">Work</h2>
-    <p class="lead">Pick the kind of video you need.</p>
+    <p class="lead">My own videos and showreels. Pick a kind.</p>
     <div class="tabs" role="tablist" aria-label="Work categories">
       <button role="tab" aria-selected="true" data-cat="reels">Reels &amp; Podcast</button>
       <button role="tab" aria-selected="false" data-cat="youtube">YouTube</button>
       <button role="tab" aria-selected="false" data-cat="ai">AI stories</button>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="clients" id="clients">
-      <h3 class="clients-h">Client work</h3>
-      <p class="lead">Real projects I edited for clients.</p>
-      <div class="tabs ctabs" role="tablist" aria-label="Client work categories">
-        <button role="tab" aria-selected="true" data-ccat="ads">Ads</button>
-        <button role="tab" aria-selected="false" data-ccat="podcast">Podcast &amp; Reels</button>
-      </div>
-      <div class="grid clientgrid" id="clientGrid"></div>
-    </div>
   </div>
 </section>
 <div class="hire-pop" id="hirePop" hidden>
