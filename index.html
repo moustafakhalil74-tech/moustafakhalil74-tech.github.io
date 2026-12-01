@@ -173,6 +173,7 @@ section{padding:7rem 0}
 .tile{position:relative;border-radius:20px;overflow:hidden;background:var(--ink);aspect-ratio:9/16;border:0;padding:0;cursor:pointer;font:inherit;color:var(--cream);text-align:left}
 .tile.wide{aspect-ratio:16/10}
 .tile.big{grid-column:1/-1}
+.channel.cta{background:transparent;color:var(--cream);border:2px dashed rgba(244,239,230,.35)}
 .navclients{border:1.5px solid currentColor;border-radius:999px;padding:.45rem .95rem;font-weight:600!important;text-decoration:none!important}
 .clients{scroll-margin-top:80px;margin-top:4.5rem;border-top:1px solid rgba(244,239,230,.18);padding-top:3rem}
 .clients-h{font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(2.2rem,6vw,4.4rem);letter-spacing:-.035em;line-height:.95;text-transform:uppercase;margin-bottom:.8rem}
@@ -567,9 +568,9 @@ const WORKS = [
     url:{en:"work/showreel-en.mp4",ar:"work/showreel-ar.mp4"},poster:{en:"work/showreel-en.jpg",ar:"work/showreel-ar.jpg"}}
 ];
 const HOME = {
-  reels:{name:"Fiverr portfolio",what:"More reels & podcast edits",url:"https://www.fiverr.com/users/moustafa744/portfolio",btn:"Open Fiverr"},
+  reels:{what:"Need reels or podcast clips?",name:"Tell me about your video and I'll reply fast.",hire:true},
   ai:{name:"@be.qalbak on Instagram",what:"AI stories",url:"https://www.instagram.com/be.qalbak/"},
-  youtube:{name:"Fiverr portfolio",what:"More YouTube edits",url:"https://www.fiverr.com/users/moustafa744/portfolio",btn:"Open Fiverr"}
+  youtube:{what:"Need a YouTube video edited?",name:"Send me your footage and I'll reply fast.",hire:true}
 };
 const grid=document.getElementById('grid'),tabs=[...document.querySelectorAll('.tabs:not(.ctabs) button')],ctabs=[...document.querySelectorAll('.ctabs button')];
 const ytId=u=>{const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
@@ -590,7 +591,7 @@ function tile(w){
 }
 function channel(cat){
   const h=HOME[cat],a=document.createElement('a');
-  if(h.hire){a.className='channel open-hire';a.href='#contact'}
+  if(h.hire){a.className='channel cta open-hire';a.href='#contact'}
   else{a.className='channel';a.href=h.url;a.target='_blank';a.rel='noopener'}
   a.innerHTML='<div><b></b><span></span></div><em>'+(h.hire?'Hire me':(h.btn||'Watch there'))+'</em>';
   a.querySelector('b').textContent=h.what;a.querySelector('span').textContent=h.name;
