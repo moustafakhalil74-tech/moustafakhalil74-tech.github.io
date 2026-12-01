@@ -173,6 +173,11 @@ section{padding:7rem 0}
 .tile{position:relative;border-radius:20px;overflow:hidden;background:var(--ink);aspect-ratio:9/16;border:0;padding:0;cursor:pointer;font:inherit;color:var(--cream);text-align:left}
 .tile.wide{aspect-ratio:16/10}
 .tile.big{grid-column:1/-1}
+.btabs{margin-top:1rem}
+.clientgrid .tile{box-shadow:0 0 0 1px rgba(244,239,230,.14)}
+.btabs[hidden]{display:none}
+.btabs button{padding:.45rem 1rem;font-size:.85rem;border-style:dashed}
+.btabs button[aria-selected="true"]{border-style:solid}
 .channel.cta{background:transparent;color:var(--cream);border:2px dashed rgba(244,239,230,.35)}
 .navclients{border:1.5px solid currentColor;border-radius:999px;padding:.45rem .95rem;font-weight:600!important;text-decoration:none!important}
 .clients{scroll-margin-top:80px;margin-top:4.5rem;border-top:1px solid rgba(244,239,230,.18);padding-top:3rem}
@@ -350,6 +355,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
         <button role="tab" aria-selected="true" data-ccat="ads">Ads</button>
         <button role="tab" aria-selected="false" data-ccat="podcast">Podcast &amp; Reels</button>
       </div>
+      <div class="tabs btabs" id="brandTabs" role="tablist" aria-label="Brands"></div>
       <div class="grid clientgrid" id="clientGrid"></div>
     </div>
   </div>
@@ -531,20 +537,29 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!hirePop.hidden)closeHire()}
 // url: a YouTube link, or an .mp4 file in this repo (e.g. "work/reel1.mp4")
 // tall: true for vertical videos (reels, shorts)
 // Client projects, shown under Work. cat: ads | podcast (Podcast & Reels)
+// ads also need brand: each brand gets its own list inside Ads, in the order they appear here
 // kind = the yellow label on the video. Add new videos here.
 const CLIENTS = [
-  {cat:"ads",tall:true,kind:"Queen B · Ad",
+  {cat:"ads",brand:"Queen B",tall:true,kind:"Queen B · Ad",
     title:{en:"Queen B: Royal Collection",ar:"كوين بي: المجموعة الملكية"},
     note:{en:"Ad for the full product line",ar:"إعلان للمجموعة كاملة"},
     url:"work/queenb-royal.mp4",poster:"work/queenb-royal.jpg"},
-  {cat:"ads",tall:true,kind:"Queen B · Ad",
+  {cat:"ads",brand:"Queen B",tall:true,kind:"Queen B · Ad",
     title:{en:"Queen B: Pop",ar:"كوين بي: ستايل مرح"},
     note:{en:"Bright, playful skincare ad",ar:"إعلان عناية بالبشرة بألوان مبهجة"},
     url:"work/queenb-pop.mp4",poster:"work/queenb-pop.jpg"},
-  {cat:"ads",tall:true,kind:"Queen B · Ad",
+  {cat:"ads",brand:"Queen B",tall:true,kind:"Queen B · Ad",
     title:{en:"Queen B: Noir",ar:"كوين بي: ستايل فاخر"},
     note:{en:"Luxury product ad",ar:"إعلان منتج بستايل فاخر"},
     url:"work/queenb-noir.mp4",poster:"work/queenb-noir.jpg"},
+  {cat:"ads",brand:"Telda",tall:true,kind:"Telda · Ad",
+    title:{en:"Telda: Motion graphics",ar:"تيلدا: موشن جرافيك"},
+    note:{en:"Fintech app ad, full-screen motion",ar:"إعلان تطبيق تيلدا بالموشن جرافيك"},
+    url:"work/telda-motion.mp4",poster:"work/telda-motion.jpg"},
+  {cat:"ads",brand:"Telda",tall:true,kind:"Telda · Ad",
+    title:{en:"Telda: Chat story",ar:"تيلدا: قصة شات"},
+    note:{en:"Ad told through a group chat",ar:"إعلان بأسلوب محادثة جروب"},
+    url:"work/telda-chat.mp4",poster:"work/telda-chat.jpg"},
   {cat:"podcast",tall:true,kind:{en:"Podcast",ar:"بودكاست"},
     title:{en:"Podcast clip",ar:"مقطع بودكاست"},
     note:{en:"Arabic podcast · animated captions",ar:"بودكاست بترجمة متحركة"},
@@ -572,7 +587,7 @@ const HOME = {
   ai:{name:"@be.qalbak on Instagram",what:"AI stories",url:"https://www.instagram.com/be.qalbak/"},
   youtube:{what:"Need a YouTube video edited?",name:"Send me your footage and I'll reply fast.",hire:true}
 };
-const grid=document.getElementById('grid'),tabs=[...document.querySelectorAll('.tabs:not(.ctabs) button')],ctabs=[...document.querySelectorAll('.ctabs button')];
+const grid=document.getElementById('grid'),tabs=[...document.querySelectorAll('.tabs:not(.ctabs):not(.btabs) button')],ctabs=[...document.querySelectorAll('.ctabs button')];
 const ytId=u=>{const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
 // a value can be plain, or {en:..., ar:...} to follow the visitor's language
 const pick=x=>x&&typeof x==='object'?(x[curLang()]||x.en):x;
@@ -605,12 +620,20 @@ function show(cat){
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.cat)));
 const CTA={podcast:['Your podcast next?','Send me your episode and I&#39;ll cut it into clips.'],ads:['Your ad next?','Tell me about your product and I&#39;ll make the ad.']};
+let curBrand=null;
 function showClients(cat){
   ctabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ccat===cat)));
   const cg=document.getElementById('clientGrid'),cta=document.createElement('a');
   cta.className='channel open-hire';cta.href='#contact';
   cta.innerHTML='<div><b>'+CTA[cat][0]+'</b><span>'+CTA[cat][1]+'</span></div><em>Hire me</em>';
-  cg.replaceChildren(...CLIENTS.filter(w=>w.cat===cat).map(tile),cta);
+  let items=CLIENTS.filter(w=>w.cat===cat);
+  const bt=document.getElementById('brandTabs'),brands=[...new Set(items.map(w=>w.brand).filter(Boolean))];
+  if(brands.length>1){
+    if(!brands.includes(curBrand))curBrand=brands[0];
+    bt.replaceChildren(...brands.map(b=>{const x=document.createElement('button');x.type='button';x.role='tab';x.textContent=b;x.setAttribute('aria-selected',String(b===curBrand));x.addEventListener('click',()=>{curBrand=b;showClients(cat)});return x}));
+    bt.hidden=false;items=items.filter(w=>w.brand===curBrand);
+  }else{bt.hidden=true;bt.replaceChildren()}
+  cg.replaceChildren(...items.map(tile),cta);
 }
 ctabs.forEach(b=>b.addEventListener('click',()=>showClients(b.dataset.ccat)));
 function renderWork(){const cs=ctabs.find(b=>b.getAttribute('aria-selected')==='true');showClients(cs?cs.dataset.ccat:'ads');document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
