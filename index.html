@@ -258,7 +258,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   nav ul{gap:.4rem}
   nav .hire{padding:.36rem .7rem;font-size:.78rem!important}
   .mark{font-size:.74rem;gap:.35rem}
-  .clientgrid{grid-template-columns:1fr}
+  .clientgrid{grid-template-columns:1fr 1fr;gap:.7rem}
+  .clientgrid .tile .cap{padding:2rem .7rem .7rem}
+  .clientgrid .tile .cap b{font-size:.95rem}
+  .clientgrid .tile .cap span{font-size:.75rem}
+  .clientgrid .tile .tag{font-size:.66rem;top:.55rem;left:.55rem;padding:.28rem .5rem}
+  .clientgrid .tile .play{width:34px;height:34px;top:.5rem;right:.5rem}
   .clientgrid .channel{grid-column:1/-1;min-height:0}
   .process-grid .steps{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
@@ -341,8 +346,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       <h3 class="clients-h">Client work</h3>
       <p class="lead">Real projects I edited for clients.</p>
       <div class="tabs ctabs" role="tablist" aria-label="Client work categories">
-        <button role="tab" aria-selected="true" data-ccat="podcast">Podcast &amp; Reels</button>
-        <button role="tab" aria-selected="false" data-ccat="ads">Ads</button>
+        <button role="tab" aria-selected="true" data-ccat="ads">Ads</button>
+        <button role="tab" aria-selected="false" data-ccat="podcast">Podcast &amp; Reels</button>
       </div>
       <div class="grid clientgrid" id="clientGrid"></div>
     </div>
@@ -524,9 +529,21 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!hirePop.hidden)closeHire()}
 // cat: reels (Reels & Podcast) | youtube | ai.  big:true = full-width 16:9, tall:true = 9:16
 // url: a YouTube link, or an .mp4 file in this repo (e.g. "work/reel1.mp4")
 // tall: true for vertical videos (reels, shorts)
-// Client projects, shown under Work. cat: podcast (Podcast & Reels) | ads
+// Client projects, shown under Work. cat: ads | podcast (Podcast & Reels)
 // kind = the yellow label on the video. Add new videos here.
 const CLIENTS = [
+  {cat:"ads",tall:true,kind:{en:"Ad · Queen B",ar:"إعلان · كوين بي"},
+    title:{en:"Queen B: Royal Collection",ar:"كوين بي: المجموعة الملكية"},
+    note:{en:"Ad for the full product line",ar:"إعلان للمجموعة كاملة"},
+    url:"work/queenb-royal.mp4",poster:"work/queenb-royal.jpg"},
+  {cat:"ads",tall:true,kind:{en:"Ad · Queen B",ar:"إعلان · كوين بي"},
+    title:{en:"Queen B: Pop",ar:"كوين بي: ستايل مرح"},
+    note:{en:"Bright, playful skincare ad",ar:"إعلان عناية بالبشرة بألوان مبهجة"},
+    url:"work/queenb-pop.mp4",poster:"work/queenb-pop.jpg"},
+  {cat:"ads",tall:true,kind:{en:"Ad · Queen B",ar:"إعلان · كوين بي"},
+    title:{en:"Queen B: Noir",ar:"كوين بي: ستايل فاخر"},
+    note:{en:"Luxury product ad",ar:"إعلان منتج بستايل فاخر"},
+    url:"work/queenb-noir.mp4",poster:"work/queenb-noir.jpg"},
   {cat:"podcast",tall:true,kind:{en:"Podcast",ar:"بودكاست"},
     title:{en:"Podcast clip",ar:"مقطع بودكاست"},
     note:{en:"Arabic podcast · animated captions",ar:"بودكاست بترجمة متحركة"},
@@ -595,7 +612,7 @@ function showClients(cat){
   cg.replaceChildren(...CLIENTS.filter(w=>w.cat===cat).map(tile),cta);
 }
 ctabs.forEach(b=>b.addEventListener('click',()=>showClients(b.dataset.ccat)));
-function renderWork(){const cs=ctabs.find(b=>b.getAttribute('aria-selected')==='true');showClients(cs?cs.dataset.ccat:'podcast');document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
+function renderWork(){const cs=ctabs.find(b=>b.getAttribute('aria-selected')==='true');showClients(cs?cs.dataset.ccat:'ads');document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
 renderWork();
 const lb=document.getElementById('lightbox'),lbf=document.getElementById('lbFrame');
 function openLB(w,id){
