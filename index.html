@@ -203,6 +203,20 @@ html.locked{overflow:hidden}
 .proj-sheet .grid{margin-top:1.8rem}
 #projGrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .proj-hire{margin-top:2rem;display:inline-flex}
+.pf{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem}
+.pf .proj{aspect-ratio:1/1;border-radius:20px}
+.pf .proj-txt{left:1rem;right:1rem;bottom:3.6rem}
+.pf .proj-txt b{font-size:clamp(1.25rem,1.9vw,1.7rem)}
+.pf .proj-txt small{font-size:.78rem}
+.pf .proj-go{left:1rem;right:auto;bottom:1rem;font-size:.78rem;padding:.42rem .85rem}
+.pf .proj-count{top:.8rem;left:.8rem;font-size:.74rem;padding:.3rem .65rem}
+.pf .pf-single .proj-count{background:var(--cream)}
+.pf .pf-cta{grid-column:span 2;min-height:0;aspect-ratio:auto}
+.about-reel .monitor{margin-top:0}
+.who{display:inline-flex;align-items:center;gap:.55rem}
+.who-play{width:0;height:0;border-left:9px solid currentColor;border-block:6px solid transparent}
+.links-h{margin-top:2.4rem;font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.links-h + .links{margin-top:.8rem}
 .channel.cta{background:transparent;color:var(--cream);border:2px dashed rgba(244,239,230,.35)}
 .navclients{border:1.5px solid currentColor;border-radius:999px;padding:.45rem .95rem;font-weight:600!important;text-decoration:none!important}
 #clients{padding-bottom:4.5rem}
@@ -246,7 +260,7 @@ html.locked{overflow:hidden}
 .links span{font-size:1rem;opacity:.8;text-align:right}
 
 /* about */
-.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:start}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:3.5rem;align-items:start}
 .about .photo{border-radius:28px;overflow:hidden;aspect-ratio:1;border:10px solid var(--sun);transform:rotate(-2deg)}
 .about .photo img{width:100%;height:100%;object-fit:cover}
 .about p{font-size:1.12rem;max-width:56ch}
@@ -267,6 +281,8 @@ footer{background:var(--ink);color:var(--cream);padding:1.6rem 0;font-size:.9rem
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 @media (max-width:900px){
+  .pf{grid-template-columns:repeat(3,1fr)}
+  .pf .pf-cta{grid-column:span 3}
   #clientGrid{grid-template-columns:1fr 1fr}
   .process-grid{grid-template-columns:1fr}
   .featured{grid-template-columns:1fr}
@@ -286,6 +302,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 }
 @media (max-width:380px){.mark .dot{display:none}}
 @media (max-width:520px){
+  .pf{grid-template-columns:1fr 1fr;gap:.7rem}
+  .pf .pf-cta{grid-column:span 2}
+  .pf .proj{border-radius:16px}
+  .pf .proj-txt{left:.75rem;right:.75rem;bottom:2.9rem}
+  .pf .proj-txt b{font-size:1.05rem}
+  .pf .proj-txt small{font-size:.68rem}
+  .pf .proj-go{left:.75rem;bottom:.75rem;font-size:.7rem;padding:.32rem .65rem}
   #clientGrid{grid-template-columns:1fr}
   .proj{aspect-ratio:5/6}
   .proj-sheet{padding:2.4rem 1rem 1.6rem;border-radius:22px}
@@ -324,7 +347,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <a class="mark" href="#top" aria-label="Moustafa Khalil, home"><span class="dot" aria-hidden="true"></span>MOUSTAFA KHALIL</a>
   <span class="tcode" id="tcode" aria-hidden="true">00:00:00:00</span>
   <ul>
-    <li><a class="navclients" href="#clients">Client work</a></li>
+    <li><a class="navclients" href="#work">My work</a></li>
     <li class="opt"><a href="#work">Work</a></li>
     <li class="opt"><a href="#services">Services</a></li>
     <li class="opt"><a href="#about">About</a></li>
@@ -341,57 +364,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       <ul class="roles"><li>Video editor</li><li>AI creator</li><li>Content creator</li></ul>
     </div>
 
-    <div class="monitor" id="reelbox">
-      <div class="screen">
-        <video id="reel" data-ar="intro.mp4" data-ar-poster="intro-poster.jpg" data-en="intro-en.mp4" data-en-poster="intro-en-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Moustafa Khalil intro video"></video>
-        <script>(function(){var v=document.getElementById('reel'),l=document.documentElement.getAttribute('data-lang')==='ar'?'ar':'en';v.poster=v.getAttribute('data-'+l+'-poster');v.src=v.getAttribute('data-'+l)})();</script>
-      </div>
-      <div class="scrub" aria-hidden="true"><i id="scrub"></i></div>
-      <div class="bar">
-        <div class="meta"><span><b>●</b> <span id="vtc">00:00:00</span></span><span id="vname">INTRO.mp4</span><span>1920×1080 · 30fps</span></div>
-        <span class="ctrls"><button class="lang" id="lang" type="button"></button><button class="sound" id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span><span id="soundTxt">Tap for sound</span></button></span>
-      </div>
-    </div>
-
     <div class="pitch">
       <p>I edit reels, short videos and YouTube videos, and I mix AI with editing to make content people stop scrolling for.</p>
       <div class="btns">
         <a class="btn btn-ink open-hire" href="#contact">Hire me</a>
-        <a class="btn btn-line" href="#clients">Client work</a>
         <a class="btn btn-line" href="#work">See my work</a>
+        <a class="btn btn-line who" href="#about"><span class="who-play" aria-hidden="true"></span>Who am I?</a>
       </div>
     </div>
-    <p class="trusted"><span>Client work for</span> <a href="#clients" data-proj="Queen B">Queen B</a> <i>·</i> <a href="#clients" data-proj="Telda">Telda</a> <i>·</i> <a href="#clients" data-proj="Podcast">Arabic podcasts</a></p>
   </div>
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="track">
-  <span>Reels</span><span>AI stories</span><span>Motion</span><span>YouTube</span><span class="ar ar-only">الفكرة عليك.. والإبداع عليّا</span><span class="en-only">You bring the idea, I bring the creativity</span>
-  <span>Reels</span><span>AI stories</span><span>Motion</span><span>YouTube</span><span class="ar ar-only">الفكرة عليك.. والإبداع عليّا</span><span class="en-only">You bring the idea, I bring the creativity</span>
+  <span>Ads</span><span>Reels</span><span>Films</span><span>YouTube</span><span class="ar ar-only">الفكرة عليك.. والإبداع عليّا</span><span class="en-only">You bring the idea, I bring the creativity</span>
+  <span>Ads</span><span>Reels</span><span>Films</span><span>YouTube</span><span class="ar ar-only">الفكرة عليك.. والإبداع عليّا</span><span class="en-only">You bring the idea, I bring the creativity</span>
 </div></div>
-
-<section class="dark" id="clients" data-tone="dark">
-  <div class="wrap">
-    <h2 class="xl h2">Client work</h2>
-    <p class="lead">Real projects I edited for clients.</p>
-    <div class="tabs ctabs" role="tablist" aria-label="Client work categories">
-      <button role="tab" aria-selected="true" data-ccat="ads">Ads</button>
-      <button role="tab" aria-selected="false" data-ccat="podcast">Podcast &amp; Reels</button>
-    </div>
-    <div class="grid clientgrid" id="clientGrid"></div>
-  </div>
-</section>
 
 <section class="dark" id="work" data-tone="dark">
   <div class="wrap">
     <h2 class="xl h2">Work</h2>
-    <p class="lead">My own videos and showreels. Pick a kind.</p>
-    <div class="tabs" role="tablist" aria-label="Work categories">
-      <button role="tab" aria-selected="true" data-cat="reels">Reels &amp; Podcast</button>
-      <button role="tab" aria-selected="false" data-cat="youtube">YouTube</button>
-      <button role="tab" aria-selected="false" data-cat="ai">AI stories</button>
-    </div>
-    <div class="grid" id="grid"></div>
+    <p class="lead">Client projects and my own videos. Tap any of them to watch.</p>
+    <div class="pf" id="pf"></div>
   </div>
 </section>
 <div class="hire-pop" id="hirePop" hidden>
@@ -416,31 +409,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 </div>
 <div class="lightbox" id="lightbox" hidden><button class="lb-close" id="lbClose" aria-label="Close video">×</button><div class="lb-frame" id="lbFrame"></div></div>
 
-<section class="blue" id="numbers" data-tone="dark">
-  <div class="wrap">
-    <h2 class="xl h2">1M+ followers.<br>700M+ views.</h2>
-    <p class="lead">Built on my own pages first. Every number here came from content I made and edited.</p>
-    <div class="nums">
-      <div class="num"><b>750K+</b><span>Followers on Facebook</span></div>
-      <div class="num"><b>200K+</b><span>Followers on Instagram</span></div>
-      <div class="num"><b>600K+</b><span>Followers on TikTok</span></div>
-      <div class="num"><b>700M+</b><span>Total views</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="yellow" id="services" data-tone="light">
-  <div class="wrap">
-    <h2 class="xl h2">What I do</h2>
-    <ul class="services">
-      <li><h3>Reels &amp; short videos</h3><p>Hooks in the first three seconds, cuts on the beat, captions that keep people watching to the end.</p></li>
-      <li><h3>AI videos</h3><p>Stories, characters and scenes made with AI, then edited into videos that feel creative, not generated.</p></li>
-      <li><h3>YouTube editing</h3><p>Long videos with clean pacing, b-roll and sound design that hold attention.</p></li>
-      <li><h3>Subtitles &amp; translation</h3><p>Arabic and English captions, translated and styled to match the video.</p></li>
-    </ul>
-  </div>
-</section>
-
 <section id="process" data-tone="light">
   <div class="wrap">
     <h2 class="xl h2">How it works</h2>
@@ -457,23 +425,64 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   </div>
 </section>
 
+<section class="yellow" id="services" data-tone="light">
+  <div class="wrap">
+    <h2 class="xl h2">What I do</h2>
+    <ul class="services">
+      <li><h3>Reels &amp; short videos</h3><p>Hooks in the first three seconds, cuts on the beat, captions that keep people watching to the end.</p></li>
+      <li><h3>AI videos</h3><p>Stories, characters and scenes made with AI, then edited into videos that feel creative, not generated.</p></li>
+      <li><h3>YouTube editing</h3><p>Long videos with clean pacing, b-roll and sound design that hold attention.</p></li>
+      <li><h3>Subtitles &amp; translation</h3><p>Arabic and English captions, translated and styled to match the video.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="blue" id="numbers" data-tone="dark">
+  <div class="wrap">
+    <h2 class="xl h2">1M+ followers.<br>700M+ views.</h2>
+    <p class="lead">Built on my own pages first. Every number here came from content I made and edited.</p>
+    <div class="nums">
+      <div class="num"><b>750K+</b><span>Followers on Facebook</span></div>
+      <div class="num"><b>200K+</b><span>Followers on Instagram</span></div>
+      <div class="num"><b>600K+</b><span>Followers on TikTok</span></div>
+      <div class="num"><b>700M+</b><span>Total views</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="dark" id="find" data-tone="dark">
   <div class="wrap">
     <h2 class="xl h2">Find me</h2>
+    <p class="links-h">Work with me</p>
     <ul class="links">
-      <li><a href="https://www.instagram.com/be.qalbak/" target="_blank" rel="noopener"><b>@be.qalbak</b><span>AI stories</span></a></li>
-      <li><a href="https://www.instagram.com/mooustafa74/" target="_blank" rel="noopener"><b>@mooustafa74</b><span>Video editor</span></a></li>
-      <li><a href="https://www.facebook.com/share/1H7j3ibTWA/" target="_blank" rel="noopener"><b>Facebook</b><span>AI stories</span></a></li>
+      <li><a href="https://www.instagram.com/mooustafa74/" target="_blank" rel="noopener"><b>@mooustafa74</b><span>Instagram · Video editor</span></a></li>
       <li><a href="https://www.fiverr.com/users/moustafa744/portfolio" target="_blank" rel="noopener"><b>Fiverr</b><span>Portfolio and orders</span></a></li>
+    </ul>
+    <p class="links-h">My page: Be Qalbak</p>
+    <ul class="links">
+      <li><a href="https://www.instagram.com/be.qalbak/" target="_blank" rel="noopener"><b>@be.qalbak</b><span>Instagram · AI stories</span></a></li>
+      <li><a href="https://www.facebook.com/share/1H7j3ibTWA/" target="_blank" rel="noopener"><b>Be Qalbak</b><span>Facebook · AI stories</span></a></li>
     </ul>
   </div>
 </section>
 
 <section class="about" id="about" data-tone="light">
   <div class="wrap about-grid">
-    <div class="photo"><img src="data:image/webp;base64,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" alt="Moustafa Khalil" width="400" height="400"></div>
+<div class="about-reel">
+    <div class="monitor" id="reelbox">
+      <div class="screen">
+        <video id="reel" data-ar="intro.mp4" data-ar-poster="intro-poster.jpg" data-en="intro-en.mp4" data-en-poster="intro-en-poster.jpg" muted loop playsinline preload="metadata" aria-label="Moustafa Khalil intro video"></video>
+        <script>(function(){var v=document.getElementById('reel'),l=document.documentElement.getAttribute('data-lang')==='ar'?'ar':'en';v.poster=v.getAttribute('data-'+l+'-poster');v.src=v.getAttribute('data-'+l)})();</script>
+      </div>
+      <div class="scrub" aria-hidden="true"><i id="scrub"></i></div>
+      <div class="bar">
+        <div class="meta"><span><b>●</b> <span id="vtc">00:00:00</span></span><span id="vname">INTRO.mp4</span><span>1920×1080 · 30fps</span></div>
+        <span class="ctrls"><button class="lang" id="lang" type="button"></button><button class="sound" id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span><span id="soundTxt">Tap for sound</span></button></span>
+      </div>
+    </div>
+    </div>
     <div>
-      <h2 class="xl h2">About</h2>
+      <h2 class="xl h2">Who I am</h2>
       <p>I'm Moustafa, from Egypt. I've been editing and making AI content for about two years, and video is the place where I get to create.</p>
       <p>I started with my own pages: 750K followers on Facebook, 200K on Instagram and 600K on TikTok, with over 700M views in total. That's where I learned what makes people stop scrolling, and I bring it to every client video.</p>
       <p>I can make any kind of content. My edge is mixing AI with editing.</p>
@@ -562,6 +571,9 @@ const noReel=()=>{document.getElementById('reelbox').hidden=true};
 v.addEventListener('error',noReel);if(v.error)noReel();
 v.addEventListener('loadeddata',()=>{document.getElementById('reelbox').hidden=false});
 
+// "Who am I?" scrolls to the intro video in About and plays it with sound
+document.querySelectorAll('a.who').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('about').scrollIntoView({behavior:still?'auto':'smooth'});userMuted=false;setSound(true,true)}));
+
 // email buttons: phones open the mail app (mailto); computers open a Gmail compose window addressed to me
 const GMAIL='https://mail.google.com/mail/?view=cm&fs=1&to=work@moustafakhalel.com&su='+encodeURIComponent('Video editing project');
 const isPhone=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -589,6 +601,10 @@ const CLIENTS = [
     note:{en:"Ad for the full product line",ar:"إعلان للمجموعة كاملة"},
     url:"work/queenb-royal.mp4",poster:"work/queenb-royal.jpg"},
   {cat:"ads",brand:"Queen B",tall:true,kind:"Queen B · Ad",
+    title:{en:"Queen B: Glow",ar:"كوين بي: جلو"},
+    note:{en:"Texture and ingredients ad for the cream",ar:"إعلان لقوام الكريم ومكوناته"},
+    url:"work/queenb-glow.mp4",poster:"work/queenb-glow.jpg"},
+  {cat:"ads",brand:"Queen B",tall:true,kind:"Queen B · Ad",
     title:{en:"Queen B: Pop",ar:"كوين بي: ستايل مرح"},
     note:{en:"Bright, playful skincare ad",ar:"إعلان عناية بالبشرة بألوان مبهجة"},
     url:"work/queenb-pop.mp4",poster:"work/queenb-pop.jpg"},
@@ -612,6 +628,14 @@ const CLIENTS = [
     title:{en:"Telda: Chat story",ar:"تيلدا: قصة شات"},
     note:{en:"Ad told through a group chat",ar:"إعلان بأسلوب محادثة جروب"},
     url:"work/telda-chat.mp4",poster:"work/telda-chat.jpg"},
+  {cat:"film",brand:"Himma",big:true,kind:"Himma · Film",
+    title:{en:"Himma: The film",ar:"همّة: الفيلم"},
+    note:{en:"3-minute documentary for Volunteer Day",ar:"فيلم وثائقي ٣ دقايق لليوم العالمي للتطوع"},
+    url:"work/himma-film.mp4",poster:"work/himma-film.jpg"},
+  {cat:"film",brand:"Himma",tall:true,kind:"Himma · Reel",
+    title:{en:"Himma: Reel",ar:"همّة: ريل"},
+    note:{en:"20-second reel cut from the film",ar:"ريل ٢٠ ثانية من الفيلم"},
+    url:"work/himma-reel.mp4",poster:"work/himma-reel.jpg"},
   {cat:"podcast",brand:"Podcast",tall:true,kind:{en:"Podcast",ar:"بودكاست"},
     title:{en:"Podcast clip",ar:"مقطع بودكاست"},
     note:{en:"Arabic podcast · animated captions",ar:"بودكاست بترجمة متحركة"},
@@ -621,10 +645,13 @@ const CLIENTS = [
 const PROJECTS = {
   "Queen B":{cover:"work/queenb-royal.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
     type:{en:"Skincare brand · Ads",ar:"براند عناية بالبشرة · إعلانات"},
-    about:{en:"Three ads for one cream, each in its own style: royal, playful and luxury.",ar:"٣ إعلانات لنفس الكريم، كل واحد بستايل مختلف: ملكي ومرح وفاخر."}},
+    about:{en:"Four ads for one cream, each in its own style: royal, glow, playful and luxury.",ar:"٤ إعلانات لنفس الكريم، كل واحد بستايل مختلف: ملكي ولامع ومرح وفاخر."}},
   "Telda":{cover:"work/telda-cover.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
     type:{en:"Fintech app · Ads",ar:"تطبيق فلوس · إعلانات"},
     about:{en:"Four ads for a money app: a street story, motion graphics and a group chat.",ar:"٤ إعلانات لتطبيق فلوس: قصة من الشارع، وموشن جرافيك، وشات جروب."}},
+  "Himma":{cover:"work/himma-film.jpg",title:"Himma Team",unit:["video","videos"],uar:["فيديو","فيديوهات","فيديوهين"],
+    type:{en:"Nonprofit · Documentary",ar:"جمعية أهلية · فيلم وثائقي"},
+    about:{en:"A documentary film and a reel for the Himma volunteer team at the Community Development Association in Hawtat Sudair, Saudi Arabia.",ar:"فيلم وثائقي وريل لفريق همّة التطوعي بجمعية التنمية الأهلية بحوطة سدير."}},
   "Podcast":{cover:"work/podcast-1.jpg",unit:["clip","clips"],uar:["مقطع","مقاطع","مقطعين"],
     type:{en:"Arabic podcast · Clips",ar:"بودكاست عربي · مقاطع"},
     about:{en:"Vertical clips cut from long episodes, with animated captions.",ar:"مقاطع طولية من حلقات طويلة بترجمة متحركة."}}
@@ -696,13 +723,37 @@ function projCard(name,list){
   el.addEventListener('click',()=>openProject(name));
   return el;
 }
-function showClients(cat){
-  ctabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ccat===cat)));
-  const cg=document.getElementById('clientGrid'),cta=document.createElement('a');
-  cta.className='channel open-hire proj-cta';cta.href='#contact';
-  cta.innerHTML='<div><b>'+CTA[cat][0]+'</b><span>'+CTA[cat][1]+'</span></div><em>Hire me</em>';
-  const items=CLIENTS.filter(w=>w.cat===cat),brands=[...new Set(items.map(w=>w.brand).filter(Boolean))];
-  cg.replaceChildren(...brands.map(b=>projCard(b,items.filter(w=>w.brand===b))),...items.filter(w=>!w.brand).map(tile),cta);
+// Work grid, in this order. A string = a client project (opens all its videos); an object = one video that plays straight away.
+const PORTFOLIO = [
+  "Queen B","Telda","Himma",
+  {ref:()=>CLIENTS.find(w=>w.brand==="Podcast"),title:{en:"Podcast clip",ar:"مقطع بودكاست"},type:{en:"Client · Podcast",ar:"عميل · بودكاست"}},
+  {ref:()=>WORKS[0],type:{en:"My reel · Editing styles",ar:"ريل ليا · ستايلات مونتاج"}},
+  {ref:()=>WORKS[1],type:{en:"My showreel",ar:"الشوريل بتاعي"}}
+];
+function pfCard(c){
+  const el=document.createElement('button');el.type='button';el.className='proj pf-card';
+  el.innerHTML='<img loading="lazy" alt=""><span class="proj-count"></span><span class="proj-txt"><small></small><b></b></span><span class="proj-go" aria-hidden="true"></span>';
+  let cover,count,type,name,go;
+  if(typeof c==='string'){
+    const P=PROJECTS[c]||{},list=CLIENTS.filter(w=>w.brand===c),n=list.length,u=P.unit||['video','videos'];
+    cover=P.cover||pick(list[0].poster);count=n+' '+(n===1?u[0]:u[1]);type=pick(P.type);name=P.title||c;go='View';
+    el.addEventListener('click',()=>openProject(c));
+  }else{
+    const w=c.ref(),url=pick(w.url);
+    cover=pick(w.poster);count='Video';type=pick(c.type);name=pick(c.title||w.title);go='Play';
+    el.classList.add('pf-single');
+    el.addEventListener('click',()=>openLB(w,ytId(url)));
+  }
+  el.querySelector('img').src=cover;el.querySelector('.proj-count').textContent=count;
+  const sm=el.querySelector('small');sm.textContent=type||'';el.querySelector('b').textContent=name;el.querySelector('.proj-go').textContent=go;
+  if(curLang()==='ar'){sm.dir='rtl';sm.lang='ar';if(typeof c!=='string'){const b=el.querySelector('b');b.dir='rtl';b.lang='ar'}}
+  el.setAttribute('aria-label',go+': '+name);
+  return el;
+}
+function showPortfolio(){
+  const cta=document.createElement('a');cta.className='channel open-hire proj-cta pf-cta';cta.href='#contact';
+  cta.innerHTML='<div><b>Your project next?</b><span>Tell me about your video and I&#39;ll reply fast.</span></div><em>Hire me</em>';
+  document.getElementById('pf').replaceChildren(...PORTFOLIO.map(pfCard),cta);
 }
 const projPop=document.getElementById('projPop');
 let projOpen=null;
@@ -712,7 +763,7 @@ function openProject(name){
   const kk=document.getElementById('projKicker');
   if(curLang()==='ar'){const ua=P.uar||['فيديو','فيديوهات'];kk.textContent=(pick(P.type)||'')+' · '+(n===1?ua[0]+' واحد':n===2&&ua[2]?ua[2]:n.toLocaleString('ar-EG')+' '+ua[1]);kk.dir='rtl';kk.lang='ar'}
   else{kk.textContent=(pick(P.type)||'')+'  ·  '+n+' '+(n===1?u[0]:u[1]);kk.removeAttribute('dir');kk.removeAttribute('lang')}
-  document.getElementById('projTitle').textContent=name;
+  document.getElementById('projTitle').textContent=P.title||name;
   ab.textContent=pick(P.about)||'';
   if(curLang()==='ar'){ab.dir='rtl';ab.lang='ar'}else{ab.removeAttribute('dir');ab.removeAttribute('lang')}
   document.getElementById('projGrid').replaceChildren(...list.map(tile));
@@ -725,8 +776,7 @@ document.getElementById('projX').addEventListener('click',closeProject);
 projPop.addEventListener('click',e=>{if(e.target===projPop)closeProject()});
 projPop.querySelector('.proj-hire').addEventListener('click',closeProject);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!projPop.hidden&&document.getElementById('lightbox').hidden)closeProject()});
-ctabs.forEach(b=>b.addEventListener('click',()=>showClients(b.dataset.ccat)));
-function renderWork(){if(projOpen)openProject(projOpen);const cs=ctabs.find(b=>b.getAttribute('aria-selected')==='true');showClients(cs?cs.dataset.ccat:'ads');document.getElementById('meet').replaceChildren(tile(MEET));const sel=tabs.find(b=>b.getAttribute('aria-selected')==='true');show(sel?sel.dataset.cat:'reels')}
+function renderWork(){if(projOpen)openProject(projOpen);showPortfolio();document.getElementById('meet').replaceChildren(tile(MEET))}
 renderWork();
 const lb=document.getElementById('lightbox'),lbf=document.getElementById('lbFrame');
 function openLB(w,id){
