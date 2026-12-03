@@ -211,7 +211,8 @@ html.locked{overflow:hidden}
 .pf .proj-go{left:1rem;right:auto;bottom:1rem;font-size:.78rem;padding:.42rem .85rem}
 .pf .proj-count{top:.8rem;left:.8rem;font-size:.74rem;padding:.3rem .65rem}
 .pf .pf-single .proj-count{background:var(--cream)}
-.pf .pf-cta{grid-column:span 2;min-height:0;aspect-ratio:auto}
+.pf .pf-cta{grid-column:span 1;min-height:0;aspect-ratio:auto;flex-direction:column;flex-wrap:nowrap;gap:.6rem;align-items:flex-start;justify-content:space-between;padding:1.6rem}
+.pf .pf-cta b{font-size:clamp(1.4rem,2.2vw,2rem)}
 .about-reel .monitor{margin-top:0}
 .who{display:inline-flex;align-items:center;gap:.55rem}
 .who-play{width:0;height:0;border-left:9px solid currentColor;border-block:6px solid transparent}
@@ -282,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 @media (max-width:900px){
   .pf{grid-template-columns:repeat(3,1fr)}
-  .pf .pf-cta{grid-column:span 3}
+  .pf .pf-cta{grid-column:span 2}
   #clientGrid{grid-template-columns:1fr 1fr}
   .process-grid{grid-template-columns:1fr}
   .featured{grid-template-columns:1fr}
@@ -303,7 +304,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 @media (max-width:380px){.mark .dot{display:none}}
 @media (max-width:520px){
   .pf{grid-template-columns:1fr 1fr;gap:.7rem}
-  .pf .pf-cta{grid-column:span 2}
+  .pf .pf-cta{grid-column:span 1;padding:1rem}
+  .pf .pf-cta b{font-size:1.15rem}
+  .pf .pf-cta span{font-size:.74rem;line-height:1.35;display:block;margin-top:.3rem}
+  .pf .pf-cta{aspect-ratio:1/1}
+  .pf .pf-cta em{padding:.45rem .8rem;font-size:.8rem}
   .pf .proj{border-radius:16px}
   .pf .proj-txt{left:.75rem;right:.75rem;bottom:2.9rem}
   .pf .proj-txt b{font-size:1.05rem}
@@ -618,6 +623,18 @@ const CLIENTS = [
     title:{en:"Queen B: Noir",ar:"كوين بي: ستايل فاخر"},
     note:{en:"Luxury product ad",ar:"إعلان منتج بستايل فاخر"},
     url:"work/queenb-noir.mp4",poster:"work/queenb-noir.jpg"},
+  {cat:"food",brand:"Bricks",tall:true,kind:"Bricks · Reel",
+    title:{en:"title: Fire, corn & sweet",ar:"تايتل: نار وذرة وحلو"},
+    note:{en:"Food reel with elegant chapter titles",ar:"ريل أكل بعناوين أنيقة لكل طبق"},
+    url:"work/bricks-title.mp4",poster:"work/bricks-title.jpg"},
+  {cat:"food",brand:"Bricks",tall:true,kind:"Bricks · Reel",
+    title:{en:"Chops: Fire-grilled",ar:"تشوبس: مشويات على النار"},
+    note:{en:"Grill and drinks reel with bold type",ar:"ريل مشويات ومشروبات بخط عريض"},
+    url:"work/bricks-chops.mp4",poster:"work/bricks-chops.jpg"},
+  {cat:"food",brand:"Bricks",tall:true,kind:"Bricks · Reel",
+    title:{en:"Cocina Mexicana",ar:"مطبخ مكسيكي"},
+    note:{en:"Earth, fire, table: a Mexican kitchen story",ar:"أرض ونار وسفرة: قصة مطبخ مكسيكي"},
+    url:"work/bricks-trial.mp4",poster:"work/bricks-trial.jpg"},
   {cat:"ads",brand:"Telda",tall:true,kind:"Telda · Ad",
     title:{en:"Telda: No change?",ar:"تيلدا: مفيش فكة"},
     note:{en:"Street story: no change at the kiosk, so pay with Telda",ar:"قصة من الشارع: مفيش فكة؟ ادفع بتيلدا"},
@@ -652,6 +669,9 @@ const PROJECTS = {
   "Queen B":{cover:"work/queenb-royal.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
     type:{en:"Skincare brand · Ads",ar:"براند عناية بالبشرة · إعلانات"},
     about:{en:"Four ads for one cream, each in its own style: royal, glow, playful and luxury.",ar:"٤ إعلانات لنفس الكريم، كل واحد بستايل مختلف: ملكي ولامع ومرح وفاخر."}},
+  "Bricks":{cover:"work/bricks-chops.jpg",unit:["reel","reels"],uar:["ريل","ريلز","ريلين"],
+    type:{en:"Restaurants · Reels",ar:"مطاعم · ريلز"},
+    about:{en:"Three food reels for restaurants: sweets, the grill and a Mexican kitchen, each with its own look and titles.",ar:"٣ ريلز أكل لمطاعم: حلويات ومشويات ومطبخ مكسيكي، كل واحد بستايل وعناوين مختلفة."}},
   "Telda":{cover:"work/telda-cover.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
     type:{en:"Fintech app · Ads",ar:"تطبيق فلوس · إعلانات"},
     about:{en:"Four ads for a money app: a street story, motion graphics and a group chat.",ar:"٤ إعلانات لتطبيق فلوس: قصة من الشارع، وموشن جرافيك، وشات جروب."}},
@@ -731,7 +751,7 @@ function projCard(name,list){
 }
 // Work grid, in this order. A string = a client project (opens all its videos); an object = one video that plays straight away.
 const PORTFOLIO = [
-  "Queen B","Telda",
+  "Queen B","Bricks","Telda",
   {project:"Himma",tag:"Documentary"},
   {ref:()=>CLIENTS.find(w=>w.brand==="Podcast"),tag:"Podcast",title:"Podcast clip",type:{en:"Client · Podcast",ar:"عميل · بودكاست"}},
   {ref:()=>WORKS[0],tag:"Reels",title:"12 editing styles",type:{en:"My reel · Editing styles",ar:"ريل ليا · ستايلات مونتاج"}},
