@@ -633,6 +633,10 @@ const CLIENTS = [
     title:{en:"Nakheel: Palm Central",ar:"Nakheel: Palm Central"},
     note:{en:"Real estate reel with bold captions",ar:"ريل عقارات بكابشن عريض"},
     url:"work/nakheel.mp4",poster:"work/nakheel.jpg"},
+  {cat:"reels",brand:"Editorial",tall:true,kind:"Podcast · Reel",
+    title:{en:"The Boogeyman",ar:"The Boogeyman"},
+    note:{en:"Podcast short with blueprint-style illustrations",ar:"شورت بودكاست برسومات بستايل البلوبرنت"},
+    url:"work/boogeyman.mp4",poster:"work/boogeyman.jpg"},
   {cat:"food",brand:"Bricks",tall:true,kind:"Bricks · Reel",
     title:{en:"title: Fire, corn & sweet",ar:"تايتل: نار وذرة وحلو"},
     note:{en:"Food reel with elegant chapter titles",ar:"ريل أكل بعناوين أنيقة لكل طبق"},
@@ -669,8 +673,8 @@ const CLIENTS = [
     title:{en:"Himma: Reel",ar:"همّة: ريل"},
     note:{en:"20-second reel cut from the film",ar:"ريل ٢٠ ثانية من الفيلم"},
     url:"work/himma-reel.mp4",poster:"work/himma-reel.jpg"},
-  {cat:"podcast",brand:"Podcast",tall:true,kind:{en:"Podcast",ar:"بودكاست"},
-    title:{en:"Podcast clip",ar:"مقطع بودكاست"},
+  {cat:"podcast",brand:"Editorial",tall:true,kind:"Podcast · Arabic",
+    title:{en:"Podcast clip (Arabic)",ar:"مقطع بودكاست عربي"},
     note:{en:"Arabic podcast · animated captions",ar:"بودكاست بترجمة متحركة"},
     url:"work/podcast-1.mp4",poster:"work/podcast-1.jpg"}
 ];
@@ -679,9 +683,9 @@ const PROJECTS = {
   "Queen B":{cover:"work/queenb-royal.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
     type:{en:"Skincare brand · Ads",ar:"براند عناية بالبشرة · إعلانات"},
     about:{en:"Four ads for one cream, each in its own style: royal, glow, playful and luxury.",ar:"٤ إعلانات لنفس الكريم، كل واحد بستايل مختلف: ملكي ولامع ومرح وفاخر."}},
-  "Editorial":{cover:"work/ceo-life.jpg",title:"Editorial Reels",unit:["reel","reels"],uar:["ريل","ريلز","ريلين"],
-    type:{en:"Client · Podcast & real estate",ar:"عميل · بودكاست وعقارات"},
-    about:{en:"Talking-head reels with bold, editorial captions that keep people watching.",ar:"ريلز لناس بتتكلم للكاميرا، بكابشن وتصميم يخلّي الناس تكمّل للآخر."}},
+  "Editorial":{cover:"work/ceo-life.jpg",title:"Reels & Podcasts",unit:["reel","reels"],uar:["ريل","ريلز","ريلين"],
+    type:{en:"Client · Podcasts & real estate",ar:"عميل · بودكاست وعقارات"},
+    about:{en:"Podcast shorts in English and Arabic, plus a real estate reel. Bold captions and visuals that keep people watching.",ar:"شورتس بودكاست إنجليزي وعربي، وريل عقارات. كابشن ورسومات تخلّي الناس تكمّل للآخر."}},
   "Bricks":{cover:"work/bricks-chops.jpg",unit:["reel","reels"],uar:["ريل","ريلز","ريلين"],
     type:{en:"Restaurants · Reels",ar:"مطاعم · ريلز"},
     about:{en:"Three food reels for restaurants: sweets, the grill and a Mexican kitchen, each with its own look and titles.",ar:"٣ ريلز أكل لمطاعم: حلويات ومشويات ومطبخ مكسيكي، كل واحد بستايل وعناوين مختلفة."}},
@@ -767,7 +771,6 @@ const NAKHEEL={tall:true,title:{en:"Nakheel: Palm Central",ar:"Nakheel: Palm Cen
 const AIAD={wide:true,title:{en:"Besque: Every age",ar:"Besque"},url:"work/ai-ad.mp4",poster:"work/ai-ad.jpg"};
 const PORTFOLIO = [
   "Bricks",
-  {ref:()=>CLIENTS.find(w=>w.brand==="Podcast"),tag:"Podcast",title:"Podcast clip",type:{en:"Client · Podcast",ar:"عميل · بودكاست"}},
   "Editorial",
   "Telda",
   "Queen B",
