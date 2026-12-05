@@ -214,6 +214,8 @@ html.locked{overflow:hidden}
 .pf .pf-cta{grid-column:1/-1;min-height:0;aspect-ratio:auto;flex-direction:row;flex-wrap:nowrap;gap:1.2rem;align-items:center;justify-content:space-between;padding:1.5rem 1.8rem}
 .pf .pf-cta span{display:block;margin-top:.25rem}
 .pf .pf-cta b{font-size:clamp(1.4rem,2.2vw,2rem)}
+.pf .pf-cta.narrow{flex-direction:column;align-items:flex-start;justify-content:space-between;aspect-ratio:1/1;padding:1.2rem}
+.pf .pf-cta.narrow b{font-size:clamp(1.1rem,1.6vw,1.5rem)}
 .about-reel .monitor{margin-top:0}
 .who{display:inline-flex;align-items:center;gap:.55rem}
 .who-play{width:0;height:0;border-left:9px solid currentColor;border-block:6px solid transparent}
@@ -284,7 +286,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 @media (max-width:900px){
   .pf{grid-template-columns:repeat(3,1fr)}
-  .pf .pf-cta{grid-column:span 1;flex-direction:column;align-items:flex-start;justify-content:space-between;aspect-ratio:1/1;padding:1.3rem}
   #clientGrid{grid-template-columns:1fr 1fr}
   .process-grid{grid-template-columns:1fr}
   .featured{grid-template-columns:1fr}
@@ -305,11 +306,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 @media (max-width:380px){.mark .dot{display:none}}
 @media (max-width:520px){
   .pf{grid-template-columns:1fr 1fr;gap:.7rem}
-  .pf .pf-cta{grid-column:1/-1;padding:1.1rem 1.2rem;flex-direction:row;align-items:center}
+  .pf .pf-cta{padding:1.1rem 1.2rem}
   .pf .pf-cta b{font-size:1.15rem}
   .pf .pf-cta span{font-size:.74rem;line-height:1.35;display:block;margin-top:.3rem}
-  .pf .pf-cta{aspect-ratio:auto}
   .pf .pf-cta em{padding:.45rem .8rem;font-size:.8rem}
+  .pf .pf-cta.narrow span{display:none}
   .pf .proj{border-radius:16px}
   .pf .proj-txt{left:.75rem;right:.75rem;bottom:2.9rem}
   .pf .proj-txt b{font-size:1.05rem}
@@ -751,10 +752,12 @@ function projCard(name,list){
   return el;
 }
 // Work grid, in this order. A string = a client project (opens all its videos); an object = one video that plays straight away.
+const NAKHEEL={tall:true,title:{en:"Nakheel: Palm Central",ar:"Nakheel: Palm Central"},url:"work/nakheel.mp4",poster:"work/nakheel.jpg"};
 const AIAD={wide:true,title:{en:"Besque: Every age",ar:"Besque"},url:"work/ai-ad.mp4",poster:"work/ai-ad.jpg"};
 const PORTFOLIO = [
   "Bricks",
   {ref:()=>CLIENTS.find(w=>w.brand==="Podcast"),tag:"Podcast",title:"Podcast clip",type:{en:"Client · Podcast",ar:"عميل · بودكاست"}},
+  {ref:()=>NAKHEEL,tag:"Reels",title:"Palm Central",type:{en:"Client · Real estate reel",ar:"عميل · ريل عقارات"}},
   "Telda",
   "Queen B",
   {ref:()=>AIAD,tag:"AI Ad",title:"Besque",type:{en:"AI ad · Beauty brand",ar:"إعلان بالذكاء الاصطناعي · براند جمال"}},
@@ -786,7 +789,15 @@ function showPortfolio(){
   const cta=document.createElement('a');cta.className='channel open-hire proj-cta pf-cta';cta.href='#contact';
   cta.innerHTML='<div><b>Your project next?</b><span>Tell me about your video and I&#39;ll reply fast.</span></div><em>Hire me</em>';
   document.getElementById('pf').replaceChildren(...PORTFOLIO.map(pfCard),cta);
+  fitCTA();
 }
+function fitCTA(){
+  const pf=document.getElementById('pf'),cta=pf&&pf.querySelector('.pf-cta');if(!cta)return;
+  const cols=getComputedStyle(pf).gridTemplateColumns.split(' ').length,left=PORTFOLIO.length%cols,span=left?cols-left:cols;
+  cta.style.gridColumn=span>=cols?'1 / -1':'span '+span;
+  cta.classList.toggle('narrow',span===1);
+}
+addEventListener('resize',fitCTA);
 const projPop=document.getElementById('projPop');
 let projOpen=null;
 function openProject(name){
