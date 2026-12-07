@@ -609,6 +609,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!hirePop.hidden)closeHire()}
 // every item needs brand: each brand is one card (cover + count); its videos open when the card is clicked. Card details live in PROJECTS.
 // kind = the yellow label on the video. Add new videos here.
 const CLIENTS = [
+  {cat:"ads",brand:"Queen B",tall:true,kind:"Oxygen · Ad",
+    title:{en:"Oxygen: Let your skin breathe",ar:"أكسجين: بشرتك محتاجة تتنفس"},
+    note:{en:"Product ad for a full skincare line, with offer and call to action",ar:"إعلان لمنتجات براند عناية كاملة، بالعرض والطلب"},
+    url:"work/oxygen.mp4",poster:"work/oxygen.jpg"},
   {cat:"ads",brand:"Queen B",tall:true,kind:"Queen B · Ad",
     title:{en:"Queen B: Royal Collection",ar:"كوين بي: المجموعة الملكية"},
     note:{en:"Ad for the full product line",ar:"إعلان للمجموعة كاملة"},
@@ -680,9 +684,9 @@ const CLIENTS = [
 ];
 // One card per brand/project in Client work. Clicking it opens all its videos.
 const PROJECTS = {
-  "Queen B":{cover:"work/queenb-royal.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
-    type:{en:"Skincare brand · Ads",ar:"براند عناية بالبشرة · إعلانات"},
-    about:{en:"Four ads for one cream, each in its own style: royal, glow, playful and luxury.",ar:"٤ إعلانات لنفس الكريم، كل واحد بستايل مختلف: ملكي ولامع ومرح وفاخر."}},
+  "Queen B":{cover:"work/oxygen.jpg",title:"Skincare Ads",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
+    type:{en:"Clients · Oxygen & Queen B",ar:"عملاء · Oxygen و Queen B"},
+    about:{en:"Skincare ads for two brands: a full product line for Oxygen, and four styles for one Queen B cream.",ar:"إعلانات عناية بالبشرة لبراندين: منتجات Oxygen كلها، و٤ ستايلات لكريم Queen B."}},
   "Editorial":{cover:"work/ceo-life.jpg",title:"Reels & Podcasts",unit:["reel","reels"],uar:["ريل","ريلز","ريلين"],
     type:{en:"Client · Podcasts & real estate",ar:"عميل · بودكاست وعقارات"},
     about:{en:"Podcast shorts in English and Arabic, plus a real estate reel. Bold captions and visuals that keep people watching.",ar:"شورتس بودكاست إنجليزي وعربي، وريل عقارات. كابشن ورسومات تخلّي الناس تكمّل للآخر."}},
