@@ -791,15 +791,14 @@ const NAKHEEL={tall:true,title:{en:"Nakheel: Palm Central",ar:"Nakheel: Palm Cen
 const AIAD={wide:true,title:{en:"Besque: Every age",ar:"Besque"},url:"work/ai-ad.mp4",poster:"work/ai-ad.jpg"};
 const PVMAP={"Bricks":"bricks","ECOLOR":"ecolor","Editorial":"ceo","Telda":"telda","Queen B":"oxygen","Himma":"himma"};
 const PORTFOLIO = [
-  "Bricks",
-  "Editorial",
+  {ref:()=>AIAD,pv:"besque",tag:"AI Ad",title:"Besque",type:{en:"AI ad · Beauty brand",ar:"إعلان بالذكاء الاصطناعي · براند جمال"}},
   "ECOLOR",
   "Telda",
+  "Bricks",
   "Queen B",
-  {ref:()=>AIAD,pv:"besque",tag:"AI Ad",title:"Besque",type:{en:"AI ad · Beauty brand",ar:"إعلان بالذكاء الاصطناعي · براند جمال"}},
+  "Editorial",
   {project:"Himma",tag:"Documentary"},
-  {ref:()=>WORKS[0],pv:()=>"promo-"+curLang(),tag:"Reels",title:"12 editing styles",type:{en:"My reel · Editing styles",ar:"ريل ليا · ستايلات مونتاج"}},
-  {ref:()=>WORKS[1],pv:()=>"showreel-"+curLang(),tag:"Showreel",title:"Showreel",type:{en:"My showreel",ar:"الشوريل بتاعي"}}
+  {ref:()=>WORKS[0],pv:()=>"promo-"+curLang(),tag:"Reels",title:"12 editing styles",type:{en:"My reel · Editing styles",ar:"ريل ليا · ستايلات مونتاج"}}
 ];
 function pfCard(c){
   const el=document.createElement('button');el.type='button';el.className='proj pf-card';
