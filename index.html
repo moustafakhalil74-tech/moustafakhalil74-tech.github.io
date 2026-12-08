@@ -674,6 +674,14 @@ const CLIENTS = [
     title:{en:"Telda: Chat story",ar:"تيلدا: قصة شات"},
     note:{en:"Ad told through a group chat",ar:"إعلان بأسلوب محادثة جروب"},
     url:"work/telda-chat.mp4",poster:"work/telda-chat.jpg"},
+  {cat:"ads",brand:"ECOLOR",tall:true,kind:"ECOLOR · Ad",
+    title:{en:"ECOLOR: 30-second ad",ar:"إعلان ٣٠ ثانية"},
+    note:{en:"30-second ad for a call center and AI voice service",ar:"إعلان ٣٠ ثانية لخدمة كول سنتر وصوت بالذكاء الاصطناعي"},
+    url:"work/ecolor.mp4",poster:"work/ecolor-agent.jpg"},
+  {cat:"ads",brand:"ECOLOR",big:true,kind:"ECOLOR · Ad",
+    title:{en:"ECOLOR: SIP Trunk explained",ar:"شرح خدمة SIP Trunk"},
+    note:{en:"Explainer ad with motion graphics for the SIP Trunk service",ar:"إعلان شرح بالموشن جرافيك لخدمة SIP Trunk"},
+    url:"work/ecolor-sip.mp4",poster:"work/ecolor-sip.jpg"},
   {cat:"film",brand:"Himma",big:true,kind:"Himma · Film",
     title:{en:"Himma: The film",ar:"همّة: الفيلم"},
     note:{en:"3-minute documentary for Volunteer Day",ar:"فيلم وثائقي ٣ دقايق لليوم العالمي للتطوع"},
@@ -701,6 +709,9 @@ const PROJECTS = {
   "Telda":{cover:"work/telda-cover.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
     type:{en:"Fintech app · Ads",ar:"تطبيق فلوس · إعلانات"},
     about:{en:"Four ads for a money app: a street story, motion graphics and a group chat.",ar:"٤ إعلانات لتطبيق فلوس: قصة من الشارع، وموشن جرافيك، وشات جروب."}},
+  "ECOLOR":{cover:"work/ecolor.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
+    type:{en:"Client · Call center & telecom",ar:"عميل · كول سنتر واتصالات"},
+    about:{en:"Two ads for ECOLOR, a 3CX call center provider in Saudi Arabia: a 30-second ad and a motion graphics explainer.",ar:"إعلانين لشركة ECOLOR لحلول الكول سنتر في السعودية: إعلان ٣٠ ثانية، وإعلان شرح بالموشن جرافيك."}},
   "Himma":{cover:"work/himma-film.jpg",title:"Himma Team",unit:["video","videos"],uar:["فيديو","فيديوهات","فيديوهين"],
     type:{en:"Nonprofit · Documentary",ar:"جمعية أهلية · فيلم وثائقي"},
     about:{en:"A documentary film and a reel for the Himma volunteer team at the Community Development Association in Hawtat Sudair, Saudi Arabia.",ar:"فيلم وثائقي وريل لفريق همّة التطوعي بجمعية التنمية الأهلية بحوطة سدير."}},
@@ -777,13 +788,12 @@ function projCard(name,list){
 }
 // Work grid, in this order. A string = a client project (opens all its videos); an object = one video that plays straight away.
 const NAKHEEL={tall:true,title:{en:"Nakheel: Palm Central",ar:"Nakheel: Palm Central"},url:"work/nakheel.mp4",poster:"work/nakheel.jpg"};
-const ECOLOR={tall:true,title:{en:"ECOLOR",ar:"ECOLOR"},url:"work/ecolor.mp4",poster:"work/ecolor.jpg"};
 const AIAD={wide:true,title:{en:"Besque: Every age",ar:"Besque"},url:"work/ai-ad.mp4",poster:"work/ai-ad.jpg"};
-const PVMAP={"Bricks":"bricks","Editorial":"ceo","Telda":"telda","Queen B":"oxygen","Himma":"himma"};
+const PVMAP={"Bricks":"bricks","ECOLOR":"ecolor","Editorial":"ceo","Telda":"telda","Queen B":"oxygen","Himma":"himma"};
 const PORTFOLIO = [
   "Bricks",
   "Editorial",
-  {ref:()=>ECOLOR,pv:"ecolor",tag:"Ads",title:"ECOLOR",type:{en:"Client · Call center & AI voice",ar:"عميل · كول سنتر وصوت بالذكاء الاصطناعي"}},
+  "ECOLOR",
   "Telda",
   "Queen B",
   {ref:()=>AIAD,pv:"besque",tag:"AI Ad",title:"Besque",type:{en:"AI ad · Beauty brand",ar:"إعلان بالذكاء الاصطناعي · براند جمال"}},
