@@ -788,6 +788,7 @@ function projCard(name,list){
 }
 // Work grid, in this order. A string = a client project (opens all its videos); an object = one video that plays straight away.
 const NAKHEEL={tall:true,title:{en:"Nakheel: Palm Central",ar:"Nakheel: Palm Central"},url:"work/nakheel.mp4",poster:"work/nakheel.jpg"};
+const EICH={wide:true,title:{en:"Eichmann: AI animated documentary",ar:"آيخمان: وثائقي أنيميشن بالذكاء الاصطناعي"},url:"work/eichmann.mp4",poster:"work/eichmann.jpg"};
 const AIAD={wide:true,title:{en:"Besque: Every age",ar:"Besque"},url:"work/ai-ad.mp4",poster:"work/ai-ad.jpg"};
 const PVMAP={"Bricks":"bricks","ECOLOR":"ecolor","Editorial":"ceo","Telda":"telda","Queen B":"oxygen","Himma":"himma"};
 const PORTFOLIO = [
@@ -795,6 +796,7 @@ const PORTFOLIO = [
   "ECOLOR",
   "Telda",
   "Bricks",
+  {ref:()=>EICH,pv:"eichmann",tag:"AI Animation",title:"Eichmann",type:{en:"AI animated documentary · YouTube hook",ar:"وثائقي أنيميشن AI · هوك يوتيوب"}},
   "Queen B",
   "Editorial",
   {project:"Himma",tag:"Documentary"},
