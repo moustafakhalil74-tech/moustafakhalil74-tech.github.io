@@ -634,6 +634,10 @@ const CLIENTS = [
     title:{en:"Queen B: Noir",ar:"كوين بي: ستايل فاخر"},
     note:{en:"Luxury product ad",ar:"إعلان منتج بستايل فاخر"},
     url:"work/queenb-noir.mp4",poster:"work/queenb-noir.jpg"},
+  {cat:"ads",brand:"Queen B",big:true,kind:"Besque · AI Ad",
+    title:{en:"Besque: Every age",ar:"Besque: لكل الأعمار"},
+    note:{en:"AI ad for a beauty brand that looks like a real shoot",ar:"إعلان بالذكاء الاصطناعي لبراند جمال كأنه تصوير حقيقي"},
+    url:"work/ai-ad.mp4",poster:"work/ai-ad.jpg"},
   {cat:"reels",brand:"Editorial",tall:true,kind:"Podcast · Reel",
     title:{en:"CEO of your life",ar:"CEO of your life"},
     note:{en:"Podcast short with an editorial magazine layout",ar:"شورت بودكاست بتصميم شبه المجلات"},
@@ -678,6 +682,10 @@ const CLIENTS = [
     title:{en:"Telda: Chat story",ar:"تيلدا: قصة شات"},
     note:{en:"Ad told through a group chat",ar:"إعلان بأسلوب محادثة جروب"},
     url:"work/telda-chat.mp4",poster:"work/telda-chat.jpg"},
+  {cat:"ads",brand:"ECOLOR",tall:true,kind:"Iram · Ad",
+    title:{en:"Iram: Cashback ad",ar:"إرم: إعلان الكاش باك"},
+    note:{en:"Cashback ad for a coffee house: every cup earns points",ar:"إعلان كاش باك لكافيه: كل كوباية بنقاط"},
+    url:"work/iram.mp4",poster:"work/iram.jpg"},
   {cat:"ads",brand:"ECOLOR",tall:true,kind:"ECOLOR · Ad",
     title:{en:"ECOLOR: 30-second ad",ar:"إعلان ٣٠ ثانية"},
     note:{en:"30-second ad for a call center and AI voice service",ar:"إعلان ٣٠ ثانية لخدمة كول سنتر وصوت بالذكاء الاصطناعي"},
@@ -710,8 +718,8 @@ const CLIENTS = [
 // One card per brand/project in Client work. Clicking it opens all its videos.
 const PROJECTS = {
   "Queen B":{cover:"work/oxygen.jpg",title:"Skincare Ads",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
-    type:{en:"Clients · Oxygen & Queen B",ar:"عملاء · Oxygen و Queen B"},
-    about:{en:"Skincare ads for two brands: a full product line for Oxygen, and four styles for one Queen B cream.",ar:"إعلانات عناية بالبشرة لبراندين: منتجات Oxygen كلها، و٤ ستايلات لكريم Queen B."}},
+    type:{en:"Clients · Oxygen, Besque & Queen B",ar:"عملاء · Oxygen و Besque و Queen B"},
+    about:{en:"Beauty and skincare ads for three brands: a full product line for Oxygen, an AI ad for Besque, and four styles for one Queen B cream.",ar:"إعلانات جمال وعناية بالبشرة لـ٣ براندات: منتجات Oxygen كلها، وإعلان بالذكاء الاصطناعي لـ Besque، و٤ ستايلات لكريم Queen B."}},
   "Editorial":{cover:"work/ceo-life.jpg",title:"Reels & Podcasts",unit:["reel","reels"],uar:["ريل","ريلز","ريلين"],
     type:{en:"Client · Podcasts",ar:"عميل · بودكاست"},
     about:{en:"Podcast shorts in English and Arabic. Bold captions and visuals that keep people watching.",ar:"شورتس بودكاست إنجليزي وعربي. كابشن ورسومات تخلّي الناس تكمّل للآخر."}},
@@ -724,9 +732,9 @@ const PROJECTS = {
   "Telda":{cover:"work/telda-cover.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
     type:{en:"Fintech app · Ads",ar:"تطبيق فلوس · إعلانات"},
     about:{en:"Four ads for a money app: a street story, motion graphics and a group chat.",ar:"٤ إعلانات لتطبيق فلوس: قصة من الشارع، وموشن جرافيك، وشات جروب."}},
-  "ECOLOR":{cover:"work/ecolor.jpg",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
-    type:{en:"Client · Call center & telecom",ar:"عميل · كول سنتر واتصالات"},
-    about:{en:"Two ads for ECOLOR, a 3CX call center provider in Saudi Arabia: a 30-second ad and a motion graphics explainer.",ar:"إعلانين لشركة ECOLOR لحلول الكول سنتر في السعودية: إعلان ٣٠ ثانية، وإعلان شرح بالموشن جرافيك."}},
+  "ECOLOR":{cover:"work/iram.jpg",title:"Ads",unit:["ad","ads"],uar:["إعلان","إعلانات","إعلانين"],
+    type:{en:"Clients · Iram & ECOLOR",ar:"عملاء · إرم وإكلور"},
+    about:{en:"Ads for brands: a cashback ad for Iram coffee house, plus a 30-second ad and a motion graphics explainer for ECOLOR, a call center provider in Saudi Arabia.",ar:"إعلانات لبراندات: إعلان كاش باك لكافيه إرم، وإعلان ٣٠ ثانية وإعلان شرح بالموشن جرافيك لشركة ECOLOR لحلول الكول سنتر في السعودية."}},
   "YouTube Hook":{cover:"work/khalid-cover.jpg",title:"YouTube Hooks",unit:["hook","hooks"],uar:["هوك","هوكات","هوكين"],
     type:{en:"YouTube · Intros & hooks",ar:"يوتيوب · مقدمات وهوكات"},
     about:{en:"Openings for YouTube videos that hold viewers from the first seconds: a history hook with animated maps, and a football channel intro.",ar:"مقدمات لفيديوهات يوتيوب بتمسك المشاهد من أول ثواني: هوك تاريخي بخرايط متحركة، ومقدمة قناة كورة."}},
@@ -807,18 +815,14 @@ function projCard(name,list){
 // Work grid, in this order. A string = a client project (opens all its videos); an object = one video that plays straight away.
 const NAKHEEL={tall:true,title:{en:"Nakheel: Palm Central",ar:"Nakheel: Palm Central"},url:"work/nakheel.mp4",poster:"work/nakheel.jpg"};
 const EICH={wide:true,title:{en:"Eichmann: AI animated documentary",ar:"آيخمان: وثائقي أنيميشن بالذكاء الاصطناعي"},url:"work/eichmann.mp4",poster:"work/eichmann.jpg"};
-const IRAM={tall:true,title:{en:"Iram: Cashback ad",ar:"إرم: إعلان الكاش باك"},url:"work/iram.mp4",poster:"work/iram.jpg"};
-const AIAD={wide:true,title:{en:"Besque: Every age",ar:"Besque"},url:"work/ai-ad.mp4",poster:"work/ai-ad.jpg"};
-const PVMAP={"Bricks":"bricks","ECOLOR":"ecolor","Editorial":"ceo","Real Estate":"squareone","YouTube Hook":"khalid-hook","Telda":"telda","Queen B":"oxygen","Himma":"himma"};
+const PVMAP={"Bricks":"bricks","ECOLOR":"iram","Editorial":"ceo","Real Estate":"squareone","YouTube Hook":"khalid-hook","Telda":"telda","Queen B":"oxygen","Himma":"himma"};
 const PORTFOLIO = [
-  {ref:()=>IRAM,pv:"iram",tag:"Ads",title:"Iram",type:{en:"Ad · Coffee house",ar:"إعلان · كافيه"}},
+  "ECOLOR",
   "Real Estate",
   "YouTube Hook",
-  "ECOLOR",
   "Telda",
   {ref:()=>EICH,pv:"eichmann",tag:"AI Animation",title:"Eichmann",type:{en:"AI animated documentary · YouTube hook",ar:"وثائقي أنيميشن AI · هوك يوتيوب"}},
   "Bricks",
-  {ref:()=>AIAD,pv:"besque",tag:"AI Ad",title:"Besque",type:{en:"AI ad · Beauty brand",ar:"إعلان بالذكاء الاصطناعي · براند جمال"}},
   "Queen B",
   "Editorial",
   {project:"Himma",tag:"Documentary"},
